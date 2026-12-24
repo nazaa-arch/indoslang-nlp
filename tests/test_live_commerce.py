@@ -177,3 +177,17 @@ def test_cli_extract_signals_and_clean_transcript(tmp_path: Path) -> None:
     stats_data = json.loads(stats_file.read_text(encoding="utf-8"))
     assert stats_data["duplicate_segments_removed"] == 1
     assert stats_data["tokens_saved"] > 0
+
+
+def test_brand_names_protected_from_slang_homographs() -> None:
+    """Brands containing slang homographs (e.g. 'Cap ...') must not be rewritten."""
+    cleaner = TranscriptCleaner(known_brands=["Cap Nusantara"])
+    cleaned, _ = cleaner.clean_segment("Ayo kak gercep co skrg Cap Nusantara diskon 50%!")
+    assert "Cap Nusantara" in cleaned
+    assert "kebohongan" not in cleaned.lower()
+
+    extractor = LiveCommerceExtractor(known_brands=["Cap Nusantara"])
+    analysis = extractor.extract("Ayo kak gercep co skrg Cap Nusantara diskon 50%!")
+    assert "Cap Nusantara" in analysis.normalized_text
+    assert "Cap Nusantara" in analysis.brand_mentions
+    assert analysis.has_promo is True

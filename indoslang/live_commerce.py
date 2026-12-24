@@ -185,6 +185,35 @@ def _dedupe_preserve_order(items: Iterable[str]) -> list[str]:
     return out
 
 
+def _protect_brands(
+    text: str, brand_patterns: list[tuple[str, re.Pattern[str]]]
+) -> tuple[str, list[tuple[str, str]]]:
+    """Replace known brand phrases with placeholders before slang normalization."""
+    if not brand_patterns or not text:
+        return text, []
+    protected = text
+    replacements: list[tuple[str, str]] = []
+    idx = 0
+    for _canonical, pat in brand_patterns:
+        def _sub(match: re.Match[str]) -> str:
+            nonlocal idx
+            token = f"__INDOB_{idx}__"
+            idx += 1
+            replacements.append((token, match.group(0)))
+            return token
+
+        protected = pat.sub(_sub, protected)
+    return protected, replacements
+
+
+def _restore_brands(text: str, replacements: list[tuple[str, str]]) -> str:
+    """Restore protected brand placeholders (case-insensitively) after normalization."""
+    out = text
+    for token, original in replacements:
+        out = re.sub(re.escape(token), lambda _m, val=original: val, out, flags=re.IGNORECASE)
+    return out
+
+
 class LiveCommerceExtractor:
     """Extracts selling script signals from Indonesian live-commerce transcripts & copy."""
 
@@ -207,7 +236,8 @@ class LiveCommerceExtractor:
     def extract(self, text: str) -> SellingScriptAnalysis:
         """Normalize text and extract benefits, promos, CTAs, urgency cues, and brands."""
         raw_text = "" if text is None else str(text)
-        normalized_text = self.normalizer.normalize(raw_text)
+        protected_raw, brand_repls = _protect_brands(raw_text, self._brand_patterns)
+        normalized_text = _restore_brands(self.normalizer.normalize(protected_raw), brand_repls)
 
         signals: list[SellingSignal] = []
 
@@ -326,6 +356,7 @@ class TranscriptCleaner:
         remove_fillers: bool = True,
         collapse_stutters: bool = True,
         deduplicate_consecutive: bool = True,
+        known_brands: Iterable[str] | None = None,
     ) -> None:
         self.normalizer = normalizer or IndoNormalizer(mask_pii=True)
         self.remove_timestamps = remove_timestamps
@@ -333,6 +364,15 @@ class TranscriptCleaner:
         self.remove_fillers = remove_fillers
         self.collapse_stutters = collapse_stutters
         self.deduplicate_consecutive = deduplicate_consecutive
+        self.known_brands: list[str] = sorted(
+            {b.strip() for b in (known_brands or []) if b and b.strip()},
+            key=len,
+            reverse=True,
+        )
+        self._brand_patterns: list[tuple[str, re.Pattern[str]]] = [
+            (brand, re.compile(rf"\b{re.escape(brand)}\b", re.IGNORECASE))
+            for brand in self.known_brands
+        ]
 
     @staticmethod
     def _estimate_tokens(text: str) -> int:
@@ -364,7 +404,8 @@ class TranscriptCleaner:
         if self.collapse_stutters:
             text = _STUTTER_PATTERN.sub(r"\1", text)
 
-        cleaned = self.normalizer.normalize(text)
+        protected_text, brand_repls = _protect_brands(text, self._brand_patterns)
+        cleaned = _restore_brands(self.normalizer.normalize(protected_text), brand_repls)
         cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
         cleaned = re.sub(r" +", " ", cleaned).strip()
         return cleaned, filler_count

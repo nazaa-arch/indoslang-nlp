@@ -233,3 +233,12 @@ IndoSlang-NLP is distributed under the **[MIT License](LICENSE)**. Dictionary so
 *Fast Aho-Corasick matching. Signal-preserving NLP preprocessing.*
 
 </div>
+
+
+---
+
+## Production Case Study
+
+Battle-tested in production inside an Indonesian live-commerce & digital marketing agency's 24/7 studio monitoring pipeline (`Studio AI`):
+- Cleans live ASR host transcripts in real time (`TranscriptCleaner`) and scores selling-script completeness (`LiveCommerceExtractor`: benefits, promos, CTAs, urgency cues, and brand mentions) on a 1 vCPU VPS without heavy ML dependencies.
+- Field-hardened in `v0.2.1` to make `scikit-learn` strictly optional at import time and protect Indonesian brand names containing slang homographs (e.g. `"Cap ..."`).

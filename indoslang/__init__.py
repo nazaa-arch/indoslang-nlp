@@ -9,9 +9,13 @@ from indoslang.live_commerce import (
     TranscriptCleaningStats,
 )
 from indoslang.normalizer import IndoNormalizer, NormalizedDoc, TraceStep
-from indoslang.sklearn import IndoSlangTransformer
 
-__version__ = "0.2.0"
+try:
+    from indoslang.sklearn import IndoSlangTransformer
+except ImportError:  # scikit-learn is an optional dependency
+    IndoSlangTransformer = None  # type: ignore[assignment,misc]
+
+__version__ = "0.2.1"
 __all__ = [
     "AffectiveFeatures",
     "IndoNormalizer",
