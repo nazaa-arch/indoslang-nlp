@@ -70,7 +70,7 @@ class IndoNormalizer:
     matching, PII masking, and affective feature extraction.
     """
 
-    LIB_VERSION = "0.1.0"
+    LIB_VERSION = "0.2.0"
 
     def __init__(
         self,
@@ -86,7 +86,7 @@ class IndoNormalizer:
         translate_indoglish: bool = False,
         extract_features: bool = False,
         extra_lexicons: list[str | Path] | None = None,
-        dict_version: str = "2026.11",
+        dict_version: str = "2026.12",
     ) -> None:
         if ambiguity_mode not in ("conservative", "aggressive", "context_aware"):
             raise ConfigurationError(

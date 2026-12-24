@@ -1,0 +1,796 @@
+{
+  "co": {
+    "senses": [
+      {
+        "normalized": "checkout",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT",
+    "notes": "Indonesian e-commerce shorthand for checkout"
+  },
+  "co skrg": {
+    "senses": [
+      {
+        "normalized": "checkout sekarang",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "co sekarang": {
+    "senses": [
+      {
+        "normalized": "checkout sekarang",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "cko": {
+    "senses": [
+      {
+        "normalized": "checkout",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "cekot": {
+    "senses": [
+      {
+        "normalized": "checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "cekout": {
+    "senses": [
+      {
+        "normalized": "checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "chekout": {
+    "senses": [
+      {
+        "normalized": "checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "checkoutin": {
+    "senses": [
+      {
+        "normalized": "checkoutkan",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "wajib co": {
+    "senses": [
+      {
+        "normalized": "wajib checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "auto co": {
+    "senses": [
+      {
+        "normalized": "langsung checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "fix co": {
+    "senses": [
+      {
+        "normalized": "pasti checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "kak": {
+    "senses": [
+      {
+        "normalized": "kakak",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "kaka": {
+    "senses": [
+      {
+        "normalized": "kakak",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "mimin": {
+    "senses": [
+      {
+        "normalized": "admin",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "besti": {
+    "senses": [
+      {
+        "normalized": "sahabat terbaik",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "gacor": {
+    "senses": [
+      {
+        "normalized": "sangat bagus",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT",
+    "notes": "Common Indonesian live-commerce praise for high-performing products or promos"
+  },
+  "sat set": {
+    "senses": [
+      {
+        "normalized": "cepat tanggap",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "keranjang kuning": {
+    "senses": [
+      {
+        "normalized": "keranjang belanja",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "keranjang oren": {
+    "senses": [
+      {
+        "normalized": "keranjang belanja",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "etls": {
+    "senses": [
+      {
+        "normalized": "etalase",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "etalse": {
+    "senses": [
+      {
+        "normalized": "etalase",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "ori": {
+    "senses": [
+      {
+        "normalized": "original",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "orinya": {
+    "senses": [
+      {
+        "normalized": "originalnya",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "kw": {
+    "senses": [
+      {
+        "normalized": "tiruan",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "kw1": {
+    "senses": [
+      {
+        "normalized": "tiruan kualitas satu",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "no kw": {
+    "senses": [
+      {
+        "normalized": "bukan tiruan",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "rekomen": {
+    "senses": [
+      {
+        "normalized": "rekomendasi",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "rekomended": {
+    "senses": [
+      {
+        "normalized": "rekomendasi",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "reccomended": {
+    "senses": [
+      {
+        "normalized": "rekomendasi",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "gratis ongkir": {
+    "senses": [
+      {
+        "normalized": "gratis ongkos kirim",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "free ongkir": {
+    "senses": [
+      {
+        "normalized": "gratis ongkos kirim",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "fongkir": {
+    "senses": [
+      {
+        "normalized": "gratis ongkos kirim",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "fyp": {
+    "senses": [
+      {
+        "normalized": "masuk beranda",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "flashsale": {
+    "senses": [
+      {
+        "normalized": "flash sale",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "bandling": {
+    "senses": [
+      {
+        "normalized": "bundling",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "vcr": {
+    "senses": [
+      {
+        "normalized": "voucher",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "vocher": {
+    "senses": [
+      {
+        "normalized": "voucher",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "vouc": {
+    "senses": [
+      {
+        "normalized": "voucher",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "disc": {
+    "senses": [
+      {
+        "normalized": "diskon",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "disk": {
+    "senses": [
+      {
+        "normalized": "diskon",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "bogo": {
+    "senses": [
+      {
+        "normalized": "beli satu gratis satu",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "b1g1": {
+    "senses": [
+      {
+        "normalized": "beli satu gratis satu",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "murmer": {
+    "senses": [
+      {
+        "normalized": "murah meriah",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "boncos": {
+    "senses": [
+      {
+        "normalized": "rugi besar",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "gk": {
+    "senses": [
+      {
+        "normalized": "tidak",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "ngga": {
+    "senses": [
+      {
+        "normalized": "tidak",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "enggak": {
+    "senses": [
+      {
+        "normalized": "tidak",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "hrg": {
+    "senses": [
+      {
+        "normalized": "harga",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "brg": {
+    "senses": [
+      {
+        "normalized": "barang",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "pkt": {
+    "senses": [
+      {
+        "normalized": "paket",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "pket": {
+    "senses": [
+      {
+        "normalized": "paket",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "realpict": {
+    "senses": [
+      {
+        "normalized": "foto asli",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "real pict": {
+    "senses": [
+      {
+        "normalized": "foto asli",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "testi": {
+    "senses": [
+      {
+        "normalized": "testimoni",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "spil": {
+    "senses": [
+      {
+        "normalized": "tunjukkan",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "spill etalase": {
+    "senses": [
+      {
+        "normalized": "tunjukkan etalase",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "spill harga": {
+    "senses": [
+      {
+        "normalized": "tunjukkan harga",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "paymen": {
+    "senses": [
+      {
+        "normalized": "pembayaran",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "paylater": {
+    "senses": [
+      {
+        "normalized": "bayar nanti",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "cuss": {
+    "senses": [
+      {
+        "normalized": "ayo langsung",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "sold out": {
+    "senses": [
+      {
+        "normalized": "habis terjual",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "restock": {
+    "senses": [
+      {
+        "normalized": "stok ulang",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "ready stock": {
+    "senses": [
+      {
+        "normalized": "stok tersedia",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "bestseller": {
+    "senses": [
+      {
+        "normalized": "terlaris",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "preorder": {
+    "senses": [
+      {
+        "normalized": "pra pesan",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  },
+  "buble wrap": {
+    "senses": [
+      {
+        "normalized": "bubble wrap",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "live_commerce_curation",
+    "license": "MIT"
+  }
+}

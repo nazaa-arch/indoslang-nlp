@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada proyek **IndoSlang-NLP** dicatat di dokumen ini sesuai standar [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-24
+
+### Ditambahkan (*Added*)
+- Kamus khusus e-commerce & live-commerce Indonesia (`indoslang/data/dictionaries/live_commerce.json`) dengan 65+ entri tervalidasi skema & bebas *chaining* (`co`, `co skrg`, `kak`, `gacor`, `keranjang kuning`, `ori`, `kw`, `rekomen`, `gratis ongkir`, `fyp`, `flashsale`, `bandling`, `vcr`, `bogo`, `murmer`, `boncos`, `gk`, `ngga`, `realpict`, `spil`, dll.).
+- Modul baru `indoslang.live_commerce`:
+  - `LiveCommerceExtractor` (`SellingSignal`, `SellingScriptAnalysis`) untuk ekstraksi sinyal *selling script* (manfaat produk, promo/diskon/voucher, CTA, urgensi stok, dan penyebutan merek/etalase) lengkap dengan `cta_density` dan `script_score`.
+  - `TranscriptCleaner` (`TranscriptCleaningStats`) untuk pembersihan transkrip ASR live-commerce / Studio AI secara *batch* maupun *streaming* (`clean_stream`) lengkap dengan estimasi penghematan token (`token_savings_pct`).
+- Subperintah CLI baru: `indoslang extract-signals` dan `indoslang clean-transcript`.
+- Rangkaian pengujian baru `tests/test_live_commerce.py` (total 58 pengujian lulus) serta langkah `ruff==0.11.12` pada CI GitHub Actions.
+
 ## [0.1.0] - 2026-11-04
 
 ### Ditambahkan (*Added*)

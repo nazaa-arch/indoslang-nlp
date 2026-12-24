@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "indoslang-nlp"
-version = "0.1.0"
-description = "Fast, deterministic, and modular Python library for Indonesian social media slang, elongation, leetspeak, and abbreviation normalization."
+version = "0.2.0"
+description = "Fast, deterministic, and modular Python library for Indonesian social media slang, live-commerce script signals, transcript cleaning, elongation, leetspeak, and abbreviation normalization."
 readme = "README.md"
 authors = [
     { name = "IndoSlang Contributors" }

@@ -107,6 +107,7 @@ class LexiconMatcher:
             os.path.join(dict_dir, "slang_base.json"),
             os.path.join(dict_dir, "indoglish.json"),
             os.path.join(dict_dir, "regional_slang.json"),
+            os.path.join(dict_dir, "live_commerce.json"),
         ]
 
         entries: dict[str, LexiconEntry] = {}

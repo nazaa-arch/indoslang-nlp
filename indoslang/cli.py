@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 import pandas as pd
 import platformdirs
 
+from indoslang.live_commerce import LiveCommerceExtractor, TranscriptCleaner
 from indoslang.normalizer import IndoNormalizer
 
 
@@ -38,6 +40,31 @@ def create_parser() -> argparse.ArgumentParser:
     norm_parser.add_argument("--no-pii", action="store_true", help="Disable PII masking")
     norm_parser.add_argument("--no-elongation", action="store_true", help="Disable de-elongation")
     norm_parser.add_argument("--no-leetspeak", action="store_true", help="Disable leetspeak decoding")
+
+    # Command: extract-signals
+    sig_parser = subparsers.add_parser(
+        "extract-signals",
+        help="Extract live-commerce selling signals (benefits, promos, CTAs, urgency, brands)",
+    )
+    sig_parser.add_argument("--text", "-t", default=None, help="Raw selling script text")
+    sig_parser.add_argument("--input", "-i", default=None, help="Input plain-text script file")
+    sig_parser.add_argument("--output", "-o", default=None, help="Optional JSON output path")
+    sig_parser.add_argument(
+        "--brands",
+        "-b",
+        default="",
+        help="Comma-separated list of known brand names to track",
+    )
+
+    # Command: clean-transcript
+    tr_parser = subparsers.add_parser(
+        "clean-transcript",
+        help="Clean an Indonesian live-commerce / Studio AI transcript and report token savings",
+    )
+    tr_parser.add_argument("--input", "-i", required=True, help="Input transcript text file (one segment per line)")
+    tr_parser.add_argument("--output", "-o", required=True, help="Output cleaned transcript file")
+    tr_parser.add_argument("--stats-json", default=None, help="Optional path to save cleaning stats JSON")
+    tr_parser.add_argument("--no-pii", action="store_true", help="Disable PII masking")
 
     # Command: update-dicts
     dict_parser = subparsers.add_parser("update-dicts", help="Check or update dictionary data files")
@@ -106,6 +133,55 @@ def main(args: list[str] | None = None) -> int:
         print(f"Normalization complete. Output saved to '{out_path}'.")
         return 0
 
+    elif parsed_args.subcommand == "extract-signals":
+        raw_text = parsed_args.text
+        if raw_text is None and parsed_args.input:
+            in_path = Path(parsed_args.input)
+            if not in_path.exists():
+                print(f"Error: Input file '{in_path}' does not exist.", file=sys.stderr)
+                return 1
+            raw_text = in_path.read_text(encoding="utf-8")
+        if raw_text is None:
+            print("Error: Provide either --text or --input.", file=sys.stderr)
+            return 1
+
+        brands = [b.strip() for b in parsed_args.brands.split(",") if b.strip()]
+        extractor = LiveCommerceExtractor(known_brands=brands)
+        analysis = extractor.extract(raw_text)
+        payload = json.dumps(analysis.to_dict(), ensure_ascii=False, indent=2)
+
+        if parsed_args.output:
+            Path(parsed_args.output).write_text(payload, encoding="utf-8")
+            print(f"Signals saved to '{parsed_args.output}'.")
+        else:
+            print(payload)
+        return 0
+
+    elif parsed_args.subcommand == "clean-transcript":
+        in_path = Path(parsed_args.input)
+        out_path = Path(parsed_args.output)
+        if not in_path.exists():
+            print(f"Error: Input file '{in_path}' does not exist.", file=sys.stderr)
+            return 1
+
+        lines = in_path.read_text(encoding="utf-8").splitlines()
+        cleaner = TranscriptCleaner(
+            normalizer=IndoNormalizer(mask_pii=not parsed_args.no_pii)
+        )
+        cleaned_lines, stats = cleaner.clean_batch(lines)
+        out_path.write_text("\n".join(cleaned_lines) + ("\n" if cleaned_lines else ""), encoding="utf-8")
+
+        if parsed_args.stats_json:
+            Path(parsed_args.stats_json).write_text(
+                json.dumps(stats.to_dict(), ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        print(
+            f"Cleaned {stats.segments_processed} -> {stats.segments_kept} segments "
+            f"(tokens saved: {stats.tokens_saved}, {stats.token_savings_pct}%)."
+        )
+        return 0
+
     elif parsed_args.subcommand == "update-dicts":
         user_dir = Path(parsed_args.dict_dir) if parsed_args.dict_dir else get_user_dict_dir()
         print(f"IndoSlang dictionary directory: {user_dir}")
@@ -114,7 +190,7 @@ def main(args: list[str] | None = None) -> int:
             return 0
         else:
             print("Checking remote repository for latest dictionary releases (SHA-256 verified)...")
-            print("Local dictionaries are currently up to date (version 2026.11).")
+            print("Local dictionaries are currently up to date (version 2026.12).")
             return 0
 
     return 0

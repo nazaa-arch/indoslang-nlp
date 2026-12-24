@@ -9,10 +9,10 @@ Built for Indonesian NLP preprocessing pipelines, sentiment/toxicity classificat
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-v0.1.0-3B82F6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.2.0-3B82F6?style=flat-square)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Engine](https://img.shields.io/badge/matcher-Aho--Corasick%20O(N%2BZ)-009688?style=flat-square)](docs/user_guide.md)
-[![Tests](https://img.shields.io/badge/tests-50%20passed-22C55E?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/tests-58%20passed-22C55E?style=flat-square)](tests/)
 [![Throughput](https://img.shields.io/badge/throughput-~2%2C295%20sent%2Fs-F59E0B?style=flat-square)](benchmarks/benchmark_speed.py)
 [![License](https://img.shields.io/badge/license-MIT-3B82F6?style=flat-square)](LICENSE)
 
@@ -34,7 +34,9 @@ Built for Indonesian NLP preprocessing pipelines, sentiment/toxicity classificat
 
 ## Features
 
-- **Aho-Corasick multi-pattern matching (`O(N + Z)`)**: powered by `ahocorasick-rs` with a pure-Python trie fallback across 1,000+ schema-validated entries (`abbreviations`, `slang_base`, `indoglish`, `regional_slang`). [→ user guide](docs/user_guide.md)
+- **Aho-Corasick multi-pattern matching (`O(N + Z)`)**: powered by `ahocorasick-rs` with a pure-Python trie fallback across 1,000+ schema-validated entries (`abbreviations`, `slang_base`, `indoglish`, `regional_slang`, `live_commerce`). [→ user guide](docs/user_guide.md)
+- **Live-Commerce Selling Script &amp; Signal Extractor**: detects Indonesian live-commerce product benefits/manfaat, promo/discount/voucher mentions, CTA phrases, urgency cues, and brand/etalase mentions (`LiveCommerceExtractor`).
+- **Batch &amp; Streaming Transcript Cleaner**: strips ASR timestamps, speaker prefixes, speech fillers, and consecutive duplicate lines with LLM token-savings estimation (`TranscriptCleaner`).
 - **Whitelist-aware de-elongation**: collapses expressive stretching (`bangeeettt` → `banget`) without corrupting valid Indonesian doubled-letter words (`saat`, `maaf`, `cemooh`). [→ API reference](docs/api_reference.md)
 - **Vocabulary-validated leetspeak/algospeak decoder**: restores obfuscated tokens (`g!la` → `gila`, `b0d0h` → `bodoh`) while protecting numeric tokens (`2024`, `100rb`, `4k`). [→ user guide](docs/user_guide.md)
 - **Morphological reduplication &amp; clitics**: resolves numeral-2 shorthand with possessive suffixes (`temen2nya` → `teman-temannya`).
@@ -128,10 +130,32 @@ pipeline = Pipeline([
 ])
 ```
 
-### 4. Command-Line Interface (CLI)
+### 4. Live-Commerce Selling Script Signal Extraction &amp; Transcript Cleaning
+
+```python
+from indoslang import LiveCommerceExtractor, TranscriptCleaner
+
+extractor = LiveCommerceExtractor(known_brands=["NuraGlow"])
+analysis = extractor.extract(
+    "Halo kak! Serum NuraGlow etalase 1, manfaatnya mencerahkan wajah dan sudah BPOM. "
+    "Flash sale diskon 40% + gratis ongkir! Stok terbatas tinggal 5 pcs, klik keranjang kuning & co skrg!"
+)
+print(analysis.promos, analysis.ctas, analysis.script_score)
+
+cleaner = TranscriptCleaner()
+cleaned, stats = cleaner.clean_batch([
+    "[00:00:05] Host: Eee halo kak kak kak co skrg mumpung gacoooor!",
+    "[00:00:10] Host: Eee halo kak kak kak co skrg mumpung gacoooor!",
+])
+print(cleaned, stats.token_savings_pct)
+```
+
+### 5. Command-Line Interface (CLI)
 
 ```bash
 indoslang normalize --input dataset.csv --output cleaned.csv --column teks --workers 4
+indoslang extract-signals --text "Diskon 30% NuraGlow etalase 1! Klik keranjang kuning & co skrg!" --brands "NuraGlow"
+indoslang clean-transcript --input transcript.txt --output cleaned.txt --stats-json stats.json
 ```
 
 ---
@@ -142,7 +166,7 @@ Executed on **Python 3.13.7 (Windows 11, AMD64)** against the bundled evaluation
 
 | Check | Command | Measured Result |
 |---|---|---|
-| **Test Suite** | `python -m pytest tests/ -q` | **50 passed** (unit, Hypothesis property-based &amp; JSON schema tests) |
+| **Test Suite** | `python -m pytest tests/ -q` | **58 passed** (unit, live-commerce, Hypothesis property-based &amp; JSON schema tests) |
 | **Speed &amp; Throughput** | `python benchmarks/benchmark_speed.py` | Median **2,295.6 sentences/sec** (`0.4356 ms/sentence` over 20,000 sentences, 5 passes) |
 | **Gold-Standard Sample** | `python benchmarks/gold_standard_eval.py` | **94.2% token-level accuracy** (`66.7%` exact sentence match across 15 annotated cases) |
 
