@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **IndoSlang-NLP** dicatat di dokumen ini sesuai standar [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-27 (`update`)
+
+### Stable Release
+- Promoted to stable `v1.0.0` release.
+
 ## [0.2.0] - 2026-12-24
 
 ### Ditambahkan (*Added*)

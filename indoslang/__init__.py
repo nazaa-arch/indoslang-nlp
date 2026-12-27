@@ -15,7 +15,7 @@ try:
 except ImportError:  # scikit-learn is an optional dependency
     IndoSlangTransformer = None  # type: ignore[assignment,misc]
 
-__version__ = "0.2.1"
+__version__ = "1.0.0"
 __all__ = [
     "AffectiveFeatures",
     "IndoNormalizer",
