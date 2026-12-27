@@ -36,6 +36,7 @@ class NormalizerConfig:
     deduplicate_words: bool = False
     normalize_morphology: bool = False
     custom_lexicon: tuple[tuple[str, str], ...] = field(default_factory=tuple)
+    disambiguator: str = "rule"
 
     def __post_init__(self) -> None:
         if self.ambiguity_mode not in VALID_AMBIGUITY_MODES:
@@ -46,6 +47,10 @@ class NormalizerConfig:
         if self.emoji not in VALID_EMOJI_MODES:
             raise ConfigurationError(
                 f"Invalid emoji mode: '{self.emoji}'. Must be one of {VALID_EMOJI_MODES}."
+            )
+        if self.disambiguator not in ("rule", "ngram"):
+            raise ConfigurationError(
+                f"Invalid disambiguator: '{self.disambiguator}'. Must be 'rule' or 'ngram'."
             )
 
     @property
@@ -58,7 +63,7 @@ class NormalizerConfig:
             f"{self.expand_reduplication}|{self.clean_social_tags}|{self.mask_pii}|"
             f"{self.emoji}|{self.preserve_acronyms}|{self.lowercase}|"
             f"{self.translate_indoglish}|{self.extract_features}|{self.deduplicate_words}|"
-            f"{self.normalize_morphology}|{self.dict_version}|{extra_names}|{custom_str}"
+            f"{self.normalize_morphology}|{self.dict_version}|{extra_names}|{custom_str}|{self.disambiguator}"
         )
         return hashlib.sha256(cfg_str.encode("utf-8")).hexdigest()[:8]
 

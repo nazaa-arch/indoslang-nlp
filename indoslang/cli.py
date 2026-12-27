@@ -82,6 +82,15 @@ def create_parser() -> argparse.ArgumentParser:
     tr_parser.add_argument("--stats-json", default=None, help="Optional path to save cleaning stats JSON")
     tr_parser.add_argument("--no-pii", action="store_true", help="Disable PII masking")
 
+    # Command: serve
+    serve_parser = subparsers.add_parser(
+        "serve",
+        help="Start the optional FastAPI HTTP microservice (requires indoslang-nlp[api])",
+    )
+    serve_parser.add_argument("--host", default="127.0.0.1", help="Bind host (default 127.0.0.1)")
+    serve_parser.add_argument("--port", type=int, default=8080, help="Bind port (default 8080)")
+    serve_parser.add_argument("--preset", choices=preset_choices, default="social_media", help="Default preset")
+
     # Command: update-dicts
     dict_parser = subparsers.add_parser("update-dicts", help="Check or update dictionary data files")
     dict_parser.add_argument("--offline", action="store_true", help="Run in offline mode without downloading")
@@ -263,6 +272,21 @@ def main(args: list[str] | None = None) -> int:
             f"Cleaned {stats.segments_processed} -> {stats.segments_kept} segments "
             f"(tokens saved: {stats.tokens_saved}, {stats.token_savings_pct}%)."
         )
+        return 0
+
+    elif parsed_args.subcommand == "serve":
+        try:
+            import uvicorn
+        except ImportError:
+            print(
+                "Error: API extras not installed. Install with: pip install 'indoslang-nlp[api]'",
+                file=sys.stderr,
+            )
+            return 1
+        from indoslang.api import create_app
+
+        app = create_app(preset=parsed_args.preset)
+        uvicorn.run(app, host=parsed_args.host, port=parsed_args.port)
         return 0
 
     elif parsed_args.subcommand == "update-dicts":

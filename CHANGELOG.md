@@ -2,6 +2,19 @@
 
 Semua perubahan penting pada proyek **IndoSlang-NLP** dicatat di dokumen ini sesuai standar [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-12-28
+
+### Breaking Changes & Migration (v2.x → v3.0.0)
+- Logika disambiguasi kontekstual diekstrak dari `LexiconMatcher` ke modul pluggable `indoslang.disambiguator`. Pengguna dapat memilih `"rule"` (default), `"ngram"`, atau objek kustom yang mengimplementasikan `DisambiguatorBackend`.
+
+### Ditambahkan (*Added*)
+- `indoslang.disambiguator`: protokol `DisambiguatorBackend`, `RuleContextDisambiguator`, dan `StatisticalNgramDisambiguator` (memuat bobot kolokasi `indoslang/data/rules/context_ngrams.json` serta mendukung pelatihan korpus `.fit(examples)`).
+- `indoslang.pipeline`: `IndoPipeline` (`run_batch`, `arun_batch`, `astream`) dan `BatchReport` (telemetri reduksi OOV, penggantian slang, PII ter-mask, indeks code-switching rata-rata, dan throughput).
+- `indoslang.mcp_server`: server MCP JSON-RPC 2.0 over stdio tanpa dependensi eksternal (`indoslang-mcp`) dengan 5 tools (`normalize_indonesian_text`, `analyze_indonesian_affect`, `extract_live_commerce_signals`, `clean_asr_transcript`, `evaluate_batch_quality`) beserta `SKILL.md`.
+- `indoslang.api`: microservice FastAPI opsional (`pip install "indoslang-nlp[api]"`) & subperintah CLI `indoslang serve` (`/health`, `/v1/normalize`, `/v1/batch`, `/v1/live-commerce/extract`, `/v1/transcript/clean`).
+- Benchmark `benchmarks/gold_standard_eval.py` diperluas menjadi **200 kasus terstratifikasi** (Exact `68.5%`, Token `88.1%`, `context_protected` `92.0%`, `v3_extended` `76.0%`; throughput median **15,905.8 sentences/sec**).
+- `CITATION.cff` dan pengujian baru `tests/test_disambiguator.py`, `tests/test_pipeline.py`, `tests/test_mcp_server.py`, `tests/test_api.py` (total **97 passed**).
+
 ## [2.0.0] - 2026-12-28
 
 ### Breaking Changes & Migration (v1.x → v2.0.0)

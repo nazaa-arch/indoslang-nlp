@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "indoslang-nlp"
-version = "2.0.0"
+version = "3.0.0"
 description = "Fast, deterministic, and modular Python library for Indonesian social media slang, live-commerce script signals, transcript cleaning, elongation, leetspeak, and abbreviation normalization."
 readme = "README.md"
 authors = [
@@ -52,6 +52,10 @@ polars = [
 sklearn = [
     "scikit-learn>=1.2.0",
 ]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
 dev = [
     "pytest>=7.0.0",
     "hypothesis>=6.0.0",
@@ -67,10 +71,13 @@ all = [
     "pandas>=1.5.0",
     "polars>=0.20.0",
     "scikit-learn>=1.2.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
 ]
 
 [project.scripts]
 indoslang = "indoslang.cli:main"
+indoslang-mcp = "indoslang.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

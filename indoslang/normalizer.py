@@ -16,6 +16,7 @@ from indoslang.affect import AffectiveFeatureExtractor, AffectiveFeatures
 from indoslang.cleaner import TextCleaner
 from indoslang.codeswitch import CodeSwitchAnalyzer, CodeSwitchReport
 from indoslang.config import PRESETS, NormalizerConfig
+from indoslang.disambiguator import DisambiguatorBackend
 from indoslang.elongation import DeElongator, load_whitelist_elongation
 from indoslang.emoji_punct import compress_punctuation, handle_emoji
 from indoslang.exceptions import ConfigurationError
@@ -122,12 +123,14 @@ class IndoNormalizer:
         normalize_morphology: bool = False,
         config: NormalizerConfig | None = None,
         custom_lexicon: dict[str, str] | None = None,
+        disambiguator: str | DisambiguatorBackend | None = None,
     ) -> None:
         if config is not None:
             resolved_cfg = config
         else:
             extra_tuple = tuple(str(p) for p in (extra_lexicons or []))
             custom_tuple = tuple(sorted((str(k), str(v)) for k, v in (custom_lexicon or {}).items()))
+            disamb_cfg = disambiguator if isinstance(disambiguator, str) else "rule"
             resolved_cfg = NormalizerConfig(
                 ambiguity_mode=ambiguity_mode,
                 fix_elongation=fix_elongation,
@@ -145,6 +148,7 @@ class IndoNormalizer:
                 deduplicate_words=deduplicate_words,
                 normalize_morphology=normalize_morphology,
                 custom_lexicon=custom_tuple,
+                disambiguator=disamb_cfg,
             )
 
         self.config: NormalizerConfig = resolved_cfg
@@ -164,6 +168,12 @@ class IndoNormalizer:
         self.deduplicate_words = resolved_cfg.deduplicate_words
         self.normalize_morphology = resolved_cfg.normalize_morphology
         self.custom_lexicon: dict[str, str] = dict(resolved_cfg.custom_lexicon)
+        resolved_disamb: str | DisambiguatorBackend = (
+            disambiguator if disambiguator is not None and not isinstance(disambiguator, str) else resolved_cfg.disambiguator
+        )
+        self.disambiguator_name: str = (
+            resolved_disamb if isinstance(resolved_disamb, str) else type(resolved_disamb).__name__
+        )
         self.config_hash = resolved_cfg.config_hash
 
         # Pipeline hooks (v2.0.0)
@@ -193,6 +203,7 @@ class IndoNormalizer:
             translate_indoglish=self.translate_indoglish,
             extra_lexicons=self.extra_lexicons,
             custom_lexicon=self.custom_lexicon,
+            disambiguator=resolved_disamb,
         )
 
         slang_keys = set(self.lexicon_matcher.entries.keys())

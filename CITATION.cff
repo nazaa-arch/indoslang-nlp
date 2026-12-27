@@ -1,16 +1,17 @@
 cff-version: 1.2.0
-message: "If you use this software in your research or application, please cite it as below."
-authors:
-  - name: "IndoSlang-NLP Contributors"
-title: "IndoSlang-NLP: Deterministic, High-Speed Indonesian Social Media Slang, Elongation, and Informal Text Normalizer"
-version: 0.1.0
-date-released: 2026-11-04
+message: "If you use IndoSlang-NLP in your research or production pipeline, please cite it as below."
+title: "IndoSlang-NLP: Hybrid Multi-Engine Indonesian Slang & Live-Commerce Normalization"
+version: "3.0.0"
+date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/nazaa-arch/indoslang-nlp"
+authors:
+  - name: "IndoSlang Contributors"
+    alias: "nazaa-arch"
 keywords:
-  - natural-language-processing
-  - indonesian-nlp
-  - text-normalization
-  - slang-normalizer
-  - leetspeak
-  - de-elongation
+  - nlp
+  - indonesian
+  - slang-normalization
+  - live-commerce
+  - code-switching
+  - pii-masking

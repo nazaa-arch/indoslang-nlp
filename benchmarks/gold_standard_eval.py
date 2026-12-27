@@ -187,6 +187,58 @@ GOLD_DATASET: list[tuple[str, str, str]] = [
     ("robustness", "seruuu bgt!!!!", "seru banget!"),
     ("robustness", "𝗕𝗔𝗡𝗚𝗘𝗧 keren", "banget keren"),
     ("robustness", "anak2 suka main bola", "anak-anak suka main bola"),
+
+    # --- 7. Extended v3.0.0 Code-Switching, Homographs & Morphology (50) ---
+    ("v3_extended", "gw cuma mau review singkat", "saya cuma mau review singkat"),
+    ("v3_extended", "harga 100rb dapet 2 botol 30 ml", "harga 100rb dapat 2 botol 30 ml"),
+    ("v3_extended", "panjang kabel sekitar 150 cm", "panjang kabel sekitar 150 cm"),
+    ("v3_extended", "aku cm bisa hadir sebentar", "aku cuma bisa hadir sebentar"),
+    ("v3_extended", "sisa stok cm dua buah", "sisa stok cuma dua buah"),
+    ("v3_extended", "beli tv lg oled baru", "beli tv lg oled baru"),
+    ("v3_extended", "kulkas lg inverter hemat listrik", "kulkas lg inverter hemat listrik"),
+    ("v3_extended", "merek lg terkenal awet", "merek lg terkenal awet"),
+    ("v3_extended", "dia lg sibuk kerja di kantor", "dia lagi sibuk kerja di kantor"),
+    ("v3_extended", "toko lg promo besar malam ini", "toko lagi promo besar malam ini"),
+    ("v3_extended", "konsultasi dr. budi di rs", "konsultasi dr. budi di rs"),
+    ("v3_extended", "resep dr. siti sangat jelas", "resep dr. siti sangat jelas"),
+    ("v3_extended", "paket dikirim dr bandung pagi", "paket dikirim dari bandung pagi"),
+    ("v3_extended", "asal barang dr surabaya asli", "asal barang dari surabaya asli"),
+    ("v3_extended", "tiket pp surabaya bali murah", "tiket pulang pergi surabaya bali murah"),
+    ("v3_extended", "foto pp ig kamu keren", "foto profile picture instagram kamu keren"),
+    ("v3_extended", "pasang pp baru di wa", "pasang profile picture baru di whatsapp"),
+    ("v3_extended", "lulusan sma negeri favorit", "lulusan sekolah menengah atas negeri favorit"),
+    ("v3_extended", "seragam sma masih rapi", "seragam sekolah menengah atas masih rapi"),
+    ("v3_extended", "makan siang sma teman kantor", "makan siang sama teman kantor"),
+    ("v3_extended", "ngumpul sma keluarga weekend", "berkumpul sama keluarga weekend"),
+    ("v3_extended", "tim sm specialist sangat aktif", "tim social media specialist sangat aktif"),
+    ("v3_extended", "strategi sm agency keren", "strategi social media agency keren"),
+    ("v3_extended", "ketemu sm klien siang ini", "ketemuan sama klien siang ini"),
+    ("v3_extended", "main ml mythic bareng tim", "main mobile legends mythic bareng tim"),
+    ("v3_extended", "netto parfum 50 ml asli", "netto parfum 50 ml asli"),
+    ("v3_extended", "isi kemasan 250 ml murah", "isi kemasan 250 ml murah"),
+    ("v3_extended", "tebal buku 3 cm saja", "tebal buku 3 cm saja"),
+    ("v3_extended", "diameter piring 24 cm pas", "diameter piring 24 cm pas"),
+    ("v3_extended", "lebar meja 80 cm kokoh", "lebar meja 80 cm kokoh"),
+    ("v3_extended", "tinggi rak 180 cm kuat", "tinggi rak 180 cm kuat"),
+    ("v3_extended", "promo live hanya hari ini", "promo live hanya hari ini"),
+    ("v3_extended", "roas naik tapi ctr turun", "roas naik tetapi ctr turun"),
+    ("v3_extended", "gmv bulan ini tembus target", "gmv bulan ini tembus target"),
+    ("v3_extended", "content creator harus punya hook", "content creator harus punya hook"),
+    ("v3_extended", "checkout sekarang sebelum soldout", "checkout sekarang sebelum habis terjual"),
+    ("v3_extended", "sistem qris lebih cepat aman", "sistem pembayaran qris lebih cepat aman"),
+    ("v3_extended", "no resi belum masuk kak", "nomor nomor resi pengiriman belum masuk kakak"),
+    ("v3_extended", "bisa retur kalau rusak kak", "bisa pengembalian barang kalau rusak kakak"),
+    ("v3_extended", "ongkir murah kirim cepat", "ongkos kirim murah kirim cepat"),
+    ("v3_extended", "topup diamond ml cepat masuk", "topup diamond mobile legends cepat masuk"),
+    ("v3_extended", "mabar ml seru banget", "main bareng mobile legends seru banget"),
+    ("v3_extended", "jgn lupa follow akun kami", "jangan lupa ikuti akun kami"),
+    ("v3_extended", "tks bgt sudah order", "terima kasih banget sudah pesan"),
+    ("v3_extended", "sy sdh tf ke va", "saya sudah transfer ke virtual account"),
+    ("v3_extended", "brg sdh smpe dgn aman", "barang sudah sampai dengan aman"),
+    ("v3_extended", "kualitas sgt bgs dan awet", "kualitas sangat bagus dan awet"),
+    ("v3_extended", "harga 50k dapat gratis ongkir", "harga 50k dapat gratis ongkos kirim"),
+    ("v3_extended", "kirim pdf laporan 2026", "kirim pdf laporan 2026"),
+    ("v3_extended", "video 4k mp4 siap tayang", "video 4k mp4 siap tayang"),
 ]
 
 
@@ -246,8 +298,12 @@ def evaluate() -> None:
         IndoNormalizer(ambiguity_mode="conservative", deduplicate_words=True),
     )
     evaluate_mode(
-        "context_aware",
-        IndoNormalizer(ambiguity_mode="context_aware", deduplicate_words=True),
+        "context_aware (rule)",
+        IndoNormalizer(ambiguity_mode="context_aware", deduplicate_words=True, disambiguator="rule"),
+    )
+    evaluate_mode(
+        "context_aware (ngram)",
+        IndoNormalizer(ambiguity_mode="context_aware", deduplicate_words=True, disambiguator="ngram"),
     )
     print("=" * 72)
 
