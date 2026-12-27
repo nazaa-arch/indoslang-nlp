@@ -792,5 +792,221 @@
     "ambiguous": false,
     "source": "live_commerce_curation",
     "license": "MIT"
+  },
+  "soldout": {
+    "senses": [
+      {
+        "normalized": "habis terjual",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "pre order": {
+    "senses": [
+      {
+        "normalized": "pesan di muka",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "ready stok": {
+    "senses": [
+      {
+        "normalized": "stok tersedia",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "stok tipis": {
+    "senses": [
+      {
+        "normalized": "stok hampir habis",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "buruan co": {
+    "senses": [
+      {
+        "normalized": "segera checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "gas co": {
+    "senses": [
+      {
+        "normalized": "segera checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "checkot": {
+    "senses": [
+      {
+        "normalized": "checkout",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "dp dulu": {
+    "senses": [
+      {
+        "normalized": "uang muka dulu",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "codan": {
+    "senses": [
+      {
+        "normalized": "bayar di tempat",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "harga miring": {
+    "senses": [
+      {
+        "normalized": "harga murah",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "banting harga": {
+    "senses": [
+      {
+        "normalized": "diskon besar",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "spill dong": {
+    "senses": [
+      {
+        "normalized": "bocorkan informasinya",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "spill link": {
+    "senses": [
+      {
+        "normalized": "bagikan tautannya",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "racun tiktok": {
+    "senses": [
+      {
+        "normalized": "rekomendasi viral tiktok",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "racun shopee": {
+    "senses": [
+      {
+        "normalized": "rekomendasi viral shopee",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "bintang 5": {
+    "senses": [
+      {
+        "normalized": "penilaian sangat baik",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "recomended": {
+    "senses": [
+      {
+        "normalized": "direkomendasikan",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "no tipu": {
+    "senses": [
+      {
+        "normalized": "tanpa penipuan",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
   }
 }

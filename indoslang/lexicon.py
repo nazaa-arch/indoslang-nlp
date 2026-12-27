@@ -1,13 +1,15 @@
 """Aho-Corasick lexicon matching engine for IndoSlang-NLP.
 
 Provides single-pass multi-word and slang replacement with O(N + Z) complexity,
-supporting both ahocorasick-rs and pure-Python Trie fallback.
+supporting ahocorasick-rs, pure-Python Trie fallback, and context-aware
+disambiguation for ambiguous Indonesian abbreviations.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -19,6 +21,52 @@ try:
 except ImportError:
     ahocorasick_rs = None  # type: ignore
     HAS_AHOCORASICK_RS = False
+
+_TOKEN_RE = re.compile(r"[a-zA-Z0-9_.\-]+")
+
+# Built-in contextual cues for high-frequency ambiguous Indonesian abbreviations
+_PRONOUN_CLAUSE_CUES: frozenset[str] = frozenset({
+    "kamu", "aku", "gw", "gue", "saya", "dia", "mereka", "kita", "kami", "lu", "lo",
+    "yang", "yg", "satu", "dua", "doang", "aja", "saja", "bisa", "bs", "mau", "ada",
+    "punya", "tau", "tahu", "bilang", "ngomong", "cuma", "bgt", "banget", "sih",
+    "tapi", "tetapi", "tp", "kan", "ya", "kok", "lah", "karena", "krn", "sama",
+    "pergi", "jalan", "makan", "tidur", "nonton", "ngumpul", "kumpul", "ketemu",
+    "sebentar", "lagi", "sudah", "belum", "tidak", "gak", "ga", "enggak", "nggak",
+})
+
+_CONTEXT_RULES: dict[str, list[tuple[str, frozenset[str], frozenset[str]]]] = {
+    # token -> list of (target_or_KEEP, left_cues, right_cues)
+    "cm": [
+        ("__KEEP__", frozenset({"panjang", "lebar", "tinggi", "jarak", "ukuran", "diameter", "tebal", "sekitar", "plus", "minus"}), frozenset({"ke", "di", "dari"})),
+        ("cuma", frozenset({"aku", "gw", "gue", "saya", "kamu", "dia", "kita", "kami", "yang", "yg", "itu", "ini", "hanya", "memang", "bisa", "mau", "punya", "ada", "sisa", "tinggal"}), frozenset({"kamu", "aku", "gw", "gue", "saya", "dia", "kita", "kami", "satu", "dua", "tiga", "doang", "aja", "saja", "bisa", "mau", "ada", "segini", "segitu", "itu", "ini", "bayar", "rp", "beli", "pakai", "nonton", "dengar", "lihat"})),
+    ],
+    "sm": [
+        ("social media", frozenset({"akun", "main", "strategi", "admin", "tim", "marketing", "konten", "platform", "branding"}), frozenset({"marketing", "manager", "specialist", "strategist", "agency"})),
+        ("sama", _PRONOUN_CLAUSE_CUES, _PRONOUN_CLAUSE_CUES),
+    ],
+    "pp": [
+        ("profile picture", frozenset({"ganti", "pasang", "foto", "lihat", "pakai", "ubah", "hapus"}), frozenset({"baru", "keren", "lucu", "jelek", "kosong", "wa", "whatsapp", "ig", "instagram"})),
+        ("pulang-pergi", frozenset({"tiket", "ongkos", "biaya", "naik", "pesawat", "kereta", "bus", "travel", "grab", "gojek", "jalan"}), frozenset({"jakarta", "bandung", "surabaya", "bali", "jogja", "murah", "mahal", "total"})),
+    ],
+    "ml": [
+        ("mobile legends", frozenset({"mabar", "main", "push", "rank", "turnamen", "hero", "skin", "akun", "topup", "top"}), frozenset({"mabar", "bang", "rank", "mythic", "legend", "epic", "bareng", "seru"})),
+        ("__KEEP__", frozenset({"botol", "ukuran", "isi", "volume", "kemasan", "netto", "air", "minum", "serum", "parfum", "susu", "sabun", "shampoo"}), frozenset()),
+    ],
+    "sma": [
+        ("sekolah menengah atas", frozenset({"anak", "murid", "siswa", "lulus", "lulusan", "kelas", "seragam", "guru", "masuk", "waktu", "zaman", "jaman", "teman", "temen", "jurusan", "nilai", "ijazah"}), frozenset({"negeri", "swasta", "kelas", "ipa", "ips", "fav", "favorit", "jurusan"})),
+        ("sama", frozenset({"pergi", "jalan", "makan", "ngumpul", "kumpul", "ketemu", "main", "nonton", "curhat", "ngobrol", "tidur", "bisa", "cocok", "beda", "gak", "ga", "tidak"}), frozenset({"kamu", "aku", "gw", "gue", "dia", "kita", "mereka", "pacar", "teman", "temen", "keluarga", "doi", "siapa", "sekali"})),
+    ],
+    "dr": [
+        ("__KEEP__", frozenset({"pasien", "jadwal", "praktek", "praktik", "resep", "klinik", "rs", "saran", "kata", "konsul", "konsultasi", "tanya"}), frozenset({"sp", "spog", "spa", "sppd", "spkk", "drg"})),
+        ("dari", frozenset({"baru", "datang", "pulang", "berangkat", "jauh", "dekat", "asal", "beli", "pesan", "kirim", "mulai", "lebih", "beda", "takut", "suka"}), frozenset({"rumah", "kantor", "kampus", "sekolah", "sana", "sini", "tadi", "kemarin", "kemaren", "pagi", "siang", "sore", "malam", "awal", "akhir", "dulu", "sekarang", "jakarta", "bandung", "surabaya", "bali", "online", "toko", "seller", "brand"})),
+    ],
+    "lg": [
+        ("__KEEP__", frozenset({"tv", "monitor", "kulkas", "ac", "hp", "ponsel", "layar", "mesin", "merk", "merek", "brand", "produk"}), frozenset({"oled", "tv", "monitor", "kulkas", "inverter", "gram", "ultragear"})),
+        ("lagi", _PRONOUN_CLAUSE_CUES, frozenset({"apa", "dimana", "di", "makan", "tidur", "kerja", "kuliah", "sibuk", "jalan", "nonton", "main", "bikin", "buat", "cari", "beli", "promo", "diskon", "live", "sakit", "sedih", "senang", "marah", "bingung", "ramai", "viral", "hits", "tren", "turun", "naik", "kosong", "ready"})),
+    ],
+}
+
+_UNIT_TOKENS: frozenset[str] = frozenset({"cm", "mm", "m", "km", "ml", "l", "g", "gr", "kg", "mg"})
 
 
 @dataclass
@@ -32,6 +80,7 @@ class LexiconEntry:
     source: str
     is_multiword: bool
     context_hint: list[str] = field(default_factory=list)
+    senses: list[dict[str, Any]] = field(default_factory=list)
 
 
 class PureTrieNode:
@@ -81,7 +130,7 @@ class LexiconMatcher:
         ambiguity_mode: str = "conservative",
         translate_indoglish: bool = False,
         extra_lexicons: list[str | Path] | None = None,
-        custom_entries: dict[str, LexiconEntry] | None = None
+        custom_entries: dict[str, LexiconEntry] | None = None,
     ) -> None:
         self.ambiguity_mode = ambiguity_mode
         self.translate_indoglish = translate_indoglish
@@ -145,7 +194,8 @@ class LexiconMatcher:
                 ambiguous=val.get("ambiguous", False),
                 source=val.get("source", "lexicon"),
                 is_multiword=is_multi,
-                context_hint=best_sense.get("context_hint", [])
+                context_hint=best_sense.get("context_hint", []),
+                senses=list(senses),
             )
             target[word.lower()] = entry
 
@@ -159,13 +209,18 @@ class LexiconMatcher:
                 continue
 
             # 2. Ambiguity mode filter
-            if self.ambiguity_mode in ("conservative", "context_aware") and not entry.is_multiword and (entry.ambiguous or entry.confidence < 0.98):
+            # conservative: skip ambiguous or low-confidence single words
+            # context_aware: INCLUDE them so replace() disambiguates via context window
+            # aggressive: include everything and pick highest-confidence sense
+            if (
+                self.ambiguity_mode == "conservative"
+                and not entry.is_multiword
+                and (entry.ambiguous or entry.confidence < 0.98)
+            ):
                 continue
-            # "aggressive" allows everything
 
             active_entries.append(entry)
 
-        # Sort patterns: longer patterns first for trie efficiency
         self.active_entries = active_entries
         self.patterns = [e.pattern for e in active_entries]
 
@@ -190,6 +245,102 @@ class LexiconMatcher:
         """Restore state and recompile AhoCorasick automaton."""
         self.__dict__.update(state)
         self._compile_automaton()
+
+    @staticmethod
+    def _extract_context_window(text: str, start: int, end: int, window: int = 4) -> tuple[list[str], list[str], str]:
+        """Extract surrounding ±window lowercase tokens and raw window slice."""
+        left_raw = text[max(0, start - 64) : start]
+        right_raw = text[end : min(len(text), end + 64)]
+        left_tokens = [t.lower() for t in _TOKEN_RE.findall(left_raw)][-window:]
+        right_tokens = [t.lower() for t in _TOKEN_RE.findall(right_raw)][:window]
+        raw_window = text[max(0, start - 32) : min(len(text), end + 32)].lower()
+        return left_tokens, right_tokens, raw_window
+
+    def _disambiguate_context(
+        self,
+        entry: LexiconEntry,
+        text: str,
+        start: int,
+        end: int,
+    ) -> tuple[str | None, str]:
+        """Resolve an ambiguous entry using its surrounding context window.
+
+        Returns:
+            Tuple of (replacement_or_None_to_keep_original, rule_source).
+        """
+        left_tokens, right_tokens, raw_window = self._extract_context_window(text, start, end)
+        pat = entry.pattern
+
+        # 1. Numeric-unit guard: immediate left token is a number -> keep original unit
+        if pat in _UNIT_TOKENS and left_tokens:
+            last_left = left_tokens[-1]
+            if re.fullmatch(r"\d+(?:[.,]\d+)?", last_left):
+                return None, f"context_aware_unit_guard_{pat}"
+
+        # 2. Check doctor title abbreviation ("dr." or "dr <Name>")
+        if pat == "dr" and end < len(text) and text[end] == ".":
+            return None, "context_aware_title_guard_dr"
+
+        # 3. Check explicit context_hint patterns from the lexicon JSON senses
+        senses = entry.senses or [
+            {"normalized": entry.normalized, "category": entry.category, "confidence": entry.confidence, "context_hint": entry.context_hint}
+        ]
+        hint_scores: dict[str, float] = {}
+        sense_categories: dict[str, str] = {}
+        for sense in senses:
+            norm = str(sense.get("normalized", pat))
+            cat = str(sense.get("category", "general"))
+            sense_categories[norm] = cat
+            score = 0.0
+            for hint in sense.get("context_hint", []):
+                hint_str = str(hint).lower()
+                if not hint_str:
+                    continue
+                # Support regex hints like r"\d+ ?cm" or phrase hints like "cm kamu"
+                if any(ch in hint_str for ch in ("\\", "+", "?", "*", "[", "(")):
+                    try:
+                        if re.search(hint_str, raw_window):
+                            score += 2.5
+                    except re.error:
+                        if hint_str in raw_window:
+                            score += 2.0
+                else:
+                    if hint_str in raw_window:
+                        score += 2.5
+                    else:
+                        # Token overlap against hint words excluding target pattern itself
+                        hint_words = {w for w in hint_str.split() if w != pat}
+                        overlap = hint_words & (set(left_tokens) | set(right_tokens))
+                        if overlap:
+                            score += 0.9 * len(overlap)
+            if score > 0.0:
+                hint_scores[norm] = hint_scores.get(norm, 0.0) + score
+
+        # 4. Apply built-in Indonesian contextual rules for high-frequency homographs
+        rules = _CONTEXT_RULES.get(pat)
+        if rules:
+            left_set = set(left_tokens)
+            right_set = set(right_tokens)
+            for target, l_cues, r_cues in rules:
+                l_hits = len(left_set & l_cues)
+                r_hits = len(right_set & r_cues)
+                rule_score = (l_hits * 1.1) + (r_hits * 1.1)
+                if rule_score > 0.0:
+                    hint_scores[target] = hint_scores.get(target, 0.0) + rule_score
+
+        if not hint_scores:
+            # No contextual evidence -> preserve original token safely
+            return None, "context_aware_abstain"
+
+        # Pick winning sense (must clear minimum confidence threshold)
+        winner, best_score = max(hint_scores.items(), key=lambda kv: kv[1])
+        if best_score < 0.85:
+            return None, "context_aware_abstain"
+
+        if winner == "__KEEP__" or sense_categories.get(winner) == "unit":
+            return None, f"context_aware_keep_{pat}"
+
+        return winner, f"context_aware_disambiguated_{entry.category}"
 
     def replace(self, text: str, trace_records: list[dict[str, str]] | None = None) -> str:
         """Replace all matched lexicon patterns in text respecting word boundaries."""
@@ -233,9 +384,28 @@ class LexiconMatcher:
         cursor = 0
         for pat_idx, start, end in selected:
             entry = self.active_entries[pat_idx]
-            result_parts.append(text[cursor:start])
             orig_token = text[start:end]
-            replacement = entry.normalized
+            result_parts.append(text[cursor:start])
+
+            rule_source = f"dict_{entry.category}_{entry.source}"
+            replacement: str = entry.normalized
+
+            # In context_aware mode, disambiguate ambiguous / low-confidence single-word entries
+            # and also apply guardrails on known homographs (e.g., 'dr.', 'tv lg')
+            needs_context = (
+                self.ambiguity_mode == "context_aware"
+                and not entry.is_multiword
+                and (entry.ambiguous or entry.confidence < 0.98 or entry.pattern in _CONTEXT_RULES)
+            )
+            if needs_context:
+                chosen, ctx_rule = self._disambiguate_context(entry, text, start, end)
+                if chosen is None:
+                    result_parts.append(orig_token)
+                    cursor = end
+                    continue
+                replacement = chosen
+                rule_source = ctx_rule
+
             result_parts.append(replacement)
 
             if trace_records is not None:
@@ -243,7 +413,7 @@ class LexiconMatcher:
                     "stage": "lexicon",
                     "original_token": orig_token,
                     "transformed_token": replacement,
-                    "rule_source": f"dict_{entry.category}_{entry.source}"
+                    "rule_source": rule_source,
                 })
             cursor = end
 

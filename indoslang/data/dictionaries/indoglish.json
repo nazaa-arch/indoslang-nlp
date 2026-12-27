@@ -1066,5 +1066,65 @@
     "ambiguous": false,
     "source": "manual_curation",
     "license": "MIT"
+  },
+  "lowkey": {
+    "senses": [
+      {
+        "normalized": "diam-diam",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "highkey": {
+    "senses": [
+      {
+        "normalized": "terang-terangan",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "mindset": {
+    "senses": [
+      {
+        "normalized": "pola pikir",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "unboxing": {
+    "senses": [
+      {
+        "normalized": "membuka kemasan",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "dropship": {
+    "senses": [
+      {
+        "normalized": "kirim langsung dari pemasok",
+        "category": "indoglish",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
   }
 }

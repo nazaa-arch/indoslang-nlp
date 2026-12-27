@@ -88,6 +88,7 @@ class IndoNormalizer:
         extract_features: bool = False,
         extra_lexicons: list[str | Path] | None = None,
         dict_version: str = "2026.12",
+        deduplicate_words: bool = False,
     ) -> None:
         if ambiguity_mode not in ("conservative", "aggressive", "context_aware"):
             raise ConfigurationError(
@@ -111,13 +112,14 @@ class IndoNormalizer:
         self.extract_features = extract_features
         self.extra_lexicons = extra_lexicons or []
         self.dict_version = dict_version
+        self.deduplicate_words = deduplicate_words
 
         # Config hash for experiment reproducibility (includes all behavioral options)
         extra_names = ",".join(sorted(Path(p).name for p in self.extra_lexicons))
         cfg_str = (
             f"{ambiguity_mode}|{fix_elongation}|{fix_leetspeak}|{expand_reduplication}|"
             f"{clean_social_tags}|{mask_pii}|{emoji}|{preserve_acronyms}|{lowercase}|"
-            f"{translate_indoglish}|{extract_features}|{dict_version}|{extra_names}"
+            f"{translate_indoglish}|{extract_features}|{deduplicate_words}|{dict_version}|{extra_names}"
         )
         self.config_hash = hashlib.sha256(cfg_str.encode("utf-8")).hexdigest()[:8]
 
@@ -245,6 +247,23 @@ class IndoNormalizer:
                     original_token=item["original_token"],
                     transformed_token=item["transformed_token"],
                     rule_source=item["rule_source"]
+                ))
+
+        # Stage 8.5: Optional consecutive duplicate word collapse (e.g. 'banget banget' -> 'banget')
+        if self.deduplicate_words:
+            orig_before_dedup = current_text
+            current_text = re.sub(
+                r"\b([a-zA-Z]{2,})(?:\s+\1)+\b",
+                r"\1",
+                current_text,
+                flags=re.IGNORECASE,
+            )
+            if trace and current_text != orig_before_dedup:
+                trace_steps.append(TraceStep(
+                    stage="deduplicate",
+                    original_token=orig_before_dedup,
+                    transformed_token=current_text,
+                    rule_source="consecutive_duplicate_collapse",
                 ))
 
         # Stage 9: Emoji & Pungtuasi

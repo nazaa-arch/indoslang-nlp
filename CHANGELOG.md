@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada proyek **IndoSlang-NLP** dicatat di dokumen ini sesuai standar [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-28
+
+### Ditambahkan (*Added*)
+- Implementasi nyata mode disambiguasi `ambiguity_mode="context_aware"` pada `LexiconMatcher` menggunakan `context_hint` multi-sense, jendela konteks `±4` token, pelindung satuan numerik (`5 cm`, `30 ml`), pelindung gelar (`dr.`), pelindung merek (`monitor lg`), serta aturan kontekstual Bahasa Indonesia untuk homograf (`cm`, `sm`, `pp`, `ml`, `sma`, `dr`, `lg`).
+- Opsi `deduplicate_words: bool = False` pada `IndoNormalizer` dan `IndoSlangTransformer` untuk mereduksi duplikasi kata berurutan pasca-leksikon (mis. `bgt bangeeet` → `banget`) tanpa merusak reduplikasi bertanda hubung (`buku-buku`).
+- Perluasan kamus bawaan sebanyak **89 entri baru** (total **1.169 entri** tervalidasi skema & anti-chaining) mencakup slang Gen-Z/TikTok, e-commerce/fintech/logistik, slang daerah (Jawa, Sunda, Betawi, Minang), live-commerce, dan Indoglish.
+- Perluasan benchmark `benchmarks/gold_standard_eval.py` dari 15 menjadi **150 kasus terstratifikasi** (6 kategori) dengan 95% Wilson Confidence Interval serta perbandingan mode `conservative` vs `context_aware`.
+- Rangkaian pengujian baru `tests/test_context_aware.py`.
+
 ## [1.0.1] - 2026-12-28
 
 ### Diperbaiki (*Fixed*)

@@ -6019,5 +6019,221 @@
     "ambiguous": true,
     "source": "manual_curation",
     "license": "MIT"
+  },
+  "iykyk": {
+    "senses": [
+      {
+        "normalized": "jika tahu pasti tahu",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "ngl": {
+    "senses": [
+      {
+        "normalized": "tidak bohong",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "tmi": {
+    "senses": [
+      {
+        "normalized": "terlalu banyak informasi",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "brb": {
+    "senses": [
+      {
+        "normalized": "segera kembali",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "afk": {
+    "senses": [
+      {
+        "normalized": "jauh dari papan ketik",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "ggwp": {
+    "senses": [
+      {
+        "normalized": "permainan bagus",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "oot": {
+    "senses": [
+      {
+        "normalized": "keluar topik",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "resi": {
+    "senses": [
+      {
+        "normalized": "nomor resi pengiriman",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "retur": {
+    "senses": [
+      {
+        "normalized": "pengembalian barang",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "va": {
+    "senses": [
+      {
+        "normalized": "virtual account",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "qris": {
+    "senses": [
+      {
+        "normalized": "pembayaran qris",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "minbel": {
+    "senses": [
+      {
+        "normalized": "minimal belanja",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "minorder": {
+    "senses": [
+      {
+        "normalized": "minimal pemesanan",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "min order": {
+    "senses": [
+      {
+        "normalized": "minimal pemesanan",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "fastresp": {
+    "senses": [
+      {
+        "normalized": "respons cepat",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "slowresp": {
+    "senses": [
+      {
+        "normalized": "respons lambat",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "freeong": {
+    "senses": [
+      {
+        "normalized": "gratis ongkos kirim",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "otwin": {
+    "senses": [
+      {
+        "normalized": "sedang dalam perjalanan",
+        "category": "abbreviation",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
   }
 }

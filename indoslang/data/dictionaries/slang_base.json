@@ -3622,5 +3622,413 @@
     "ambiguous": false,
     "source": "manual_curation",
     "license": "MIT"
+  },
+  "redflag": {
+    "senses": [
+      {
+        "normalized": "tanda bahaya",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "greenflag": {
+    "senses": [
+      {
+        "normalized": "tanda baik",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "menyala": {
+    "senses": [
+      {
+        "normalized": "keren sekali",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "menyala abangkuh": {
+    "senses": [
+      {
+        "normalized": "luar biasa keren",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "noob": {
+    "senses": [
+      {
+        "normalized": "pemula",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "sultan": {
+    "senses": [
+      {
+        "normalized": "orang kaya",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "jujurly": {
+    "senses": [
+      {
+        "normalized": "sejujurnya",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "bucinin": {
+    "senses": [
+      {
+        "normalized": "terlalu memanjakan pasangan",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "glowup": {
+    "senses": [
+      {
+        "normalized": "berubah makin menarik",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "moveon": {
+    "senses": [
+      {
+        "normalized": "melupakan masa lalu",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "gass": {
+    "senses": [
+      {
+        "normalized": "ayo mulai",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "gaskan": {
+    "senses": [
+      {
+        "normalized": "jalankan segera",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "gaspol": {
+    "senses": [
+      {
+        "normalized": "lakukan penuh semangat",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "gasin": {
+    "senses": [
+      {
+        "normalized": "jalankan segera",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "kuyy": {
+    "senses": [
+      {
+        "normalized": "ayo",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "kuylah": {
+    "senses": [
+      {
+        "normalized": "ayolah",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "ngab": {
+    "senses": [
+      {
+        "normalized": "bang",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "gemoy": {
+    "senses": [
+      {
+        "normalized": "menggemaskan",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "cihuy": {
+    "senses": [
+      {
+        "normalized": "asyik",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "bjir": {
+    "senses": [
+      {
+        "normalized": "astaga",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "parahmen": {
+    "senses": [
+      {
+        "normalized": "keterlaluan",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "wkwk": {
+    "senses": [
+      {
+        "normalized": "tertawa",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "wkwkwk": {
+    "senses": [
+      {
+        "normalized": "tertawa",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "awokwok": {
+    "senses": [
+      {
+        "normalized": "tertawa",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "syahdu": {
+    "senses": [
+      {
+        "normalized": "tenang dan indah",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "bngt": {
+    "senses": [
+      {
+        "normalized": "banget",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "bngtt": {
+    "senses": [
+      {
+        "normalized": "banget",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "parahhh": {
+    "senses": [
+      {
+        "normalized": "parah",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "mepet": {
+    "senses": [
+      {
+        "normalized": "sempit",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "soalnya": {
+    "senses": [
+      {
+        "normalized": "karena",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "lagian": {
+    "senses": [
+      {
+        "normalized": "lagi pula",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "bales": {
+    "senses": [
+      {
+        "normalized": "balas",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "blz": {
+    "senses": [
+      {
+        "normalized": "balas",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "infokan": {
+    "senses": [
+      {
+        "normalized": "beri tahu",
+        "category": "slang",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
   }
 }

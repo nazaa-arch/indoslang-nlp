@@ -1034,7 +1034,7 @@
   "mah": {
     "senses": [
       {
-        "normalized": "sih penegas",
+        "normalized": "memang",
         "category": "regional",
         "confidence": 1.0
       }
@@ -1509,6 +1509,174 @@
     ],
     "ambiguous": false,
     "source": "manual_curation",
+    "license": "MIT"
+  },
+  "kowe": {
+    "senses": [
+      {
+        "normalized": "kamu",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "opo": {
+    "senses": [
+      {
+        "normalized": "apa",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "cah": {
+    "senses": [
+      {
+        "normalized": "anak",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "teuing": {
+    "senses": [
+      {
+        "normalized": "tidak tahu",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "urang": {
+    "senses": [
+      {
+        "normalized": "saya",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "ente": {
+    "senses": [
+      {
+        "normalized": "kamu",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "ane": {
+    "senses": [
+      {
+        "normalized": "saya",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "ceban": {
+    "senses": [
+      {
+        "normalized": "sepuluh ribu",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "goceng": {
+    "senses": [
+      {
+        "normalized": "lima ribu",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "gope": {
+    "senses": [
+      {
+        "normalized": "lima ratus",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "cepek": {
+    "senses": [
+      {
+        "normalized": "seratus",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "ondeh": {
+    "senses": [
+      {
+        "normalized": "aduh",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "rancak": {
+    "senses": [
+      {
+        "normalized": "bagus",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
+    "license": "MIT"
+  },
+  "lamak": {
+    "senses": [
+      {
+        "normalized": "enak",
+        "category": "regional",
+        "confidence": 1.0
+      }
+    ],
+    "ambiguous": false,
+    "source": "manual_curation_v1_1",
     "license": "MIT"
   }
 }
