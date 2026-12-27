@@ -7,6 +7,7 @@ import json
 import logging
 import os
 import re
+from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -14,11 +15,13 @@ from typing import Any
 from indoslang._version import __version__
 from indoslang.affect import AffectiveFeatureExtractor, AffectiveFeatures
 from indoslang.cleaner import TextCleaner
+from indoslang.codeswitch import CodeSwitchAnalyzer, CodeSwitchReport
 from indoslang.elongation import DeElongator, load_whitelist_elongation
 from indoslang.emoji_punct import compress_punctuation, handle_emoji
 from indoslang.exceptions import ConfigurationError
 from indoslang.leetspeak import LeetspeakDecoder
 from indoslang.lexicon import LexiconMatcher
+from indoslang.morphology import MorphologyNormalizer
 from indoslang.pii import PIIMasker
 from indoslang.protect import TokenProtector, load_official_acronyms
 from indoslang.reduplication import ReduplicationResolver
@@ -89,6 +92,7 @@ class IndoNormalizer:
         extra_lexicons: list[str | Path] | None = None,
         dict_version: str = "2026.12",
         deduplicate_words: bool = False,
+        normalize_morphology: bool = False,
     ) -> None:
         if ambiguity_mode not in ("conservative", "aggressive", "context_aware"):
             raise ConfigurationError(
@@ -113,13 +117,15 @@ class IndoNormalizer:
         self.extra_lexicons = extra_lexicons or []
         self.dict_version = dict_version
         self.deduplicate_words = deduplicate_words
+        self.normalize_morphology = normalize_morphology
 
         # Config hash for experiment reproducibility (includes all behavioral options)
         extra_names = ",".join(sorted(Path(p).name for p in self.extra_lexicons))
         cfg_str = (
             f"{ambiguity_mode}|{fix_elongation}|{fix_leetspeak}|{expand_reduplication}|"
             f"{clean_social_tags}|{mask_pii}|{emoji}|{preserve_acronyms}|{lowercase}|"
-            f"{translate_indoglish}|{extract_features}|{deduplicate_words}|{dict_version}|{extra_names}"
+            f"{translate_indoglish}|{extract_features}|{deduplicate_words}|"
+            f"{normalize_morphology}|{dict_version}|{extra_names}"
         )
         self.config_hash = hashlib.sha256(cfg_str.encode("utf-8")).hexdigest()[:8]
 
@@ -161,6 +167,13 @@ class IndoNormalizer:
             vocab=self.vocab,
             whitelist=self.whitelist_elongation,
             slang_keys=slang_keys
+        )
+
+        # 5. Morphology Normalizer & Code-Switching Analyzer (v1.2.0)
+        self.morphology_normalizer = MorphologyNormalizer(vocab=self.vocab)
+        self.code_switch_analyzer = CodeSwitchAnalyzer(
+            id_vocab=self.vocab,
+            slang_keys=slang_keys,
         )
 
     def normalize(self, text: Any) -> str:
@@ -249,7 +262,20 @@ class IndoNormalizer:
                     rule_source=item["rule_source"]
                 ))
 
-        # Stage 8.5: Optional consecutive duplicate word collapse (e.g. 'banget banget' -> 'banget')
+        # Stage 8.5: Optional informal Indonesian morphology normalization (-in / nge-)
+        if self.normalize_morphology:
+            trace_morph: list[dict[str, str]] | None = [] if trace else None
+            current_text = self.morphology_normalizer.normalize_text(current_text, trace_records=trace_morph)
+            if trace and trace_morph:
+                for item in trace_morph:
+                    trace_steps.append(TraceStep(
+                        stage=item["stage"],
+                        original_token=item["original_token"],
+                        transformed_token=item["transformed_token"],
+                        rule_source=item["rule_source"],
+                    ))
+
+        # Stage 8.6: Optional consecutive duplicate word collapse (e.g. 'banget banget' -> 'banget')
         if self.deduplicate_words:
             orig_before_dedup = current_text
             current_text = re.sub(
@@ -275,6 +301,12 @@ class IndoNormalizer:
         # Stage 10: Post-Processing & Perapihan Spasi & Restore Protected Tokens
         current_text = TokenProtector.restore(current_text, protected_map)
         current_text = re.sub(r" +", " ", current_text).strip()
+
+        if affect_features is not None:
+            affect_features = AffectiveFeatureExtractor.extract_post_normalization(
+                current_text,
+                affect_features,
+            )
 
         features_dict = affect_features.to_dict() if affect_features is not None else {}
         meta = {
@@ -330,6 +362,23 @@ class IndoNormalizer:
                 results.extend(sublist)
 
         return results
+
+    def analyze_code_switching(self, text: Any) -> CodeSwitchReport:
+        """Analyze ID/EN/SLANG code-switching ratios and switch points for text."""
+        sanitized = self.cleaner.sanitize_input(text)
+        if not sanitized.strip():
+            return CodeSwitchReport()
+        return self.code_switch_analyzer.analyze(sanitized)
+
+    def transform_stream(self, texts: Iterable[Any]) -> Iterator[str]:
+        """Yield normalized strings lazily for memory-efficient streaming pipelines."""
+        for text in texts:
+            yield self.normalize(text)
+
+    def process_stream(self, texts: Iterable[Any], trace: bool = False) -> Iterator[NormalizedDoc]:
+        """Yield NormalizedDoc objects lazily for streaming pipelines."""
+        for text in texts:
+            yield self.process(text, trace=trace)
 
     @classmethod
     def from_config(cls, config_path: str | Path) -> IndoNormalizer:

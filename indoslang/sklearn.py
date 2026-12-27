@@ -33,6 +33,7 @@ class IndoSlangTransformer(BaseEstimator, TransformerMixin):
         extra_lexicons: list[str | Path] | None = None,
         dict_version: str = "2026.12",
         deduplicate_words: bool = False,
+        normalize_morphology: bool = False,
     ) -> None:
         self.ambiguity_mode = ambiguity_mode
         self.fix_elongation = fix_elongation
@@ -48,6 +49,7 @@ class IndoSlangTransformer(BaseEstimator, TransformerMixin):
         self.extra_lexicons = extra_lexicons
         self.dict_version = dict_version
         self.deduplicate_words = deduplicate_words
+        self.normalize_morphology = normalize_morphology
 
         # Normalizer is created lazily or initialized
         self._init_normalizer()
@@ -68,6 +70,7 @@ class IndoSlangTransformer(BaseEstimator, TransformerMixin):
             extra_lexicons=self.extra_lexicons,
             dict_version=self.dict_version,
             deduplicate_words=self.deduplicate_words,
+            normalize_morphology=self.normalize_morphology,
         )
 
     def fit(self, X: Any, y: Any = None) -> IndoSlangTransformer:

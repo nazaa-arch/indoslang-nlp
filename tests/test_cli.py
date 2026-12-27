@@ -39,3 +39,27 @@ def test_cli_normalize_csv():
 def test_cli_update_dicts_offline():
     exit_code = main(["update-dicts", "--offline"])
     assert exit_code == 0
+
+
+def test_cli_jsonl_and_analyze(capsys):
+    import json
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        in_jsonl = Path(tmpdir) / "in.jsonl"
+        out_jsonl = Path(tmpdir) / "out.jsonl"
+        in_jsonl.write_text(
+            json.dumps({"id": 1, "text": "gw mager bgt bangeeet"}) + "\n",
+            encoding="utf-8",
+        )
+        rc = main(["normalize", "-i", str(in_jsonl), "-o", str(out_jsonl), "--deduplicate"])
+        assert rc == 0
+        rows = [json.loads(line) for line in out_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
+        assert rows[0]["text_normalized"] == "saya malas gerak banget"
+
+    capsys.readouterr()
+    rc2 = main(["analyze", "--text", "tidak bagus banget sih 😡 wkwk"])
+    assert rc2 == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["features"]["negation_count"] == 1
+    assert payload["features"]["sarcasm_score"] > 0
+    assert "code_switching" in payload

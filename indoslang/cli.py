@@ -40,6 +40,17 @@ def create_parser() -> argparse.ArgumentParser:
     norm_parser.add_argument("--no-pii", action="store_true", help="Disable PII masking")
     norm_parser.add_argument("--no-elongation", action="store_true", help="Disable de-elongation")
     norm_parser.add_argument("--no-leetspeak", action="store_true", help="Disable leetspeak decoding")
+    norm_parser.add_argument("--morphology", action="store_true", help="Enable informal Indonesian morphology normalization (-in / nge-)")
+    norm_parser.add_argument("--deduplicate", action="store_true", help="Collapse adjacent duplicate normalized words")
+
+    # Command: analyze
+    analyze_parser = subparsers.add_parser(
+        "analyze",
+        help="Normalize text and output affective signals, negation scope, sarcasm score, and code-switching report",
+    )
+    analyze_parser.add_argument("--text", "-t", required=True, help="Raw Indonesian text to analyze")
+    analyze_parser.add_argument("--ambiguity", choices=["conservative", "aggressive", "context_aware"], default="context_aware", help="Ambiguity mode")
+    analyze_parser.add_argument("--morphology", action="store_true", help="Enable informal Indonesian morphology normalization")
 
     # Command: extract-signals
     sig_parser = subparsers.add_parser(
@@ -90,6 +101,8 @@ def main(args: list[str] | None = None) -> int:
             mask_pii=not parsed_args.no_pii,
             fix_elongation=not parsed_args.no_elongation,
             fix_leetspeak=not parsed_args.no_leetspeak,
+            normalize_morphology=parsed_args.morphology,
+            deduplicate_words=parsed_args.deduplicate,
         )
 
         in_path = Path(parsed_args.input)
@@ -103,7 +116,20 @@ def main(args: list[str] | None = None) -> int:
 
         # Determine file type
         suffix = in_path.suffix.lower()
-        if suffix in (".csv", ".tsv"):
+        if suffix in (".jsonl", ".ndjson"):
+            col = parsed_args.column or "text"
+            with open(in_path, "r", encoding="utf-8") as fin, open(out_path, "w", encoding="utf-8") as fout:
+                for line in fin:
+                    stripped = line.strip()
+                    if not stripped:
+                        continue
+                    record = json.loads(stripped)
+                    if col not in record:
+                        print(f"Error: Field '{col}' not found in JSONL record.", file=sys.stderr)
+                        return 1
+                    record[f"{col}_normalized"] = normalizer.normalize(record[col])
+                    fout.write(json.dumps(record, ensure_ascii=False) + "\n")
+        elif suffix in (".csv", ".tsv"):
             sep = "\t" if suffix == ".tsv" else ","
             df = pd.read_csv(in_path, sep=sep)
             col = parsed_args.column
@@ -131,6 +157,25 @@ def main(args: list[str] | None = None) -> int:
                 f.writelines(line + "\n" for line in normalized_lines)
 
         print(f"Normalization complete. Output saved to '{out_path}'.")
+        return 0
+
+    elif parsed_args.subcommand == "analyze":
+        normalizer = IndoNormalizer(
+            ambiguity_mode=parsed_args.ambiguity,
+            extract_features=True,
+            normalize_morphology=parsed_args.morphology,
+        )
+        doc = normalizer.process(parsed_args.text, trace=True)
+        cs = normalizer.analyze_code_switching(parsed_args.text)
+        analysis_payload = {
+            "raw_text": parsed_args.text,
+            "normalized_text": doc.text,
+            "features": doc.features,
+            "code_switching": cs.to_dict(),
+            "trace_steps": [s.to_dict() for s in doc.trace_steps],
+            "meta": doc.meta,
+        }
+        print(json.dumps(analysis_payload, ensure_ascii=False, indent=2))
         return 0
 
     elif parsed_args.subcommand == "extract-signals":

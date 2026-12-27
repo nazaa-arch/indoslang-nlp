@@ -2,6 +2,7 @@
 
 from indoslang._version import __version__
 from indoslang.affect import AffectiveFeatures
+from indoslang.codeswitch import CodeSwitchAnalyzer, CodeSwitchReport, CodeSwitchToken
 from indoslang.live_commerce import (
     LiveCommerceExtractor,
     SellingScriptAnalysis,
@@ -9,6 +10,7 @@ from indoslang.live_commerce import (
     TranscriptCleaner,
     TranscriptCleaningStats,
 )
+from indoslang.morphology import MorphologyNormalizer
 from indoslang.normalizer import IndoNormalizer, NormalizedDoc, TraceStep
 
 try:
@@ -18,9 +20,13 @@ except ImportError:  # scikit-learn is an optional dependency
 
 __all__ = [
     "AffectiveFeatures",
+    "CodeSwitchAnalyzer",
+    "CodeSwitchReport",
+    "CodeSwitchToken",
     "IndoNormalizer",
     "IndoSlangTransformer",
     "LiveCommerceExtractor",
+    "MorphologyNormalizer",
     "NormalizedDoc",
     "SellingScriptAnalysis",
     "SellingSignal",

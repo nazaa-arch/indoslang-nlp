@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada proyek **IndoSlang-NLP** dicatat di dokumen ini sesuai standar [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-28
+
+### Ditambahkan (*Added*)
+- Modul baru `indoslang.morphology` (`MorphologyNormalizer`) untuk normalisasi morfologi informal Bahasa Indonesia (akhiran `-in` → `-kan`/`-i` dan prefiks nasal `nge-`/`ng-` terverifikasi kosakata, opt-in via `normalize_morphology=True`).
+- Perluasan sinyal `AffectiveFeatures` pada `indoslang.affect`: `emoticon_positive_count`, `laughter_count` (`wkwk`, `haha`, `awokwok`, `ngakak`), `negation_count` & `negated_spans` (cakupan negasi), `intensifier_count`, dan heuristik `sarcasm_score` (`extract_post_normalization`).
+- Modul baru `indoslang.codeswitch` (`CodeSwitchAnalyzer`, `CodeSwitchReport`, `CodeSwitchToken`) untuk penandaan token `ID`/`EN`/`SLANG`/`PROTECTED`/`NUM` beserta `code_switch_index` dan `IndoNormalizer.analyze_code_switching()`.
+- Iterator streaming hemat memori: `IndoNormalizer.transform_stream()` dan `process_stream()`.
+- Dukungan berkas `.jsonl`/`.ndjson` serta flag `--morphology` dan `--deduplicate` pada `indoslang normalize`, ditambah subperintah baru `indoslang analyze`.
+- Pengujian baru `tests/test_morphology.py`, `tests/test_codeswitch.py`, dan perluasan `tests/test_affect.py` & `tests/test_cli.py`.
+
 ## [1.1.0] - 2026-12-28
 
 ### Ditambahkan (*Added*)
