@@ -131,10 +131,12 @@ class LexiconMatcher:
         translate_indoglish: bool = False,
         extra_lexicons: list[str | Path] | None = None,
         custom_entries: dict[str, LexiconEntry] | None = None,
+        custom_lexicon: dict[str, str] | None = None,
     ) -> None:
         self.ambiguity_mode = ambiguity_mode
         self.translate_indoglish = translate_indoglish
         self.extra_lexicons = extra_lexicons or []
+        self.custom_lexicon = custom_lexicon or {}
         self.automaton: Any = None
 
         # Load all entries
@@ -142,6 +144,23 @@ class LexiconMatcher:
             self.entries = custom_entries
         else:
             self.entries = self._load_all_dictionaries()
+
+        # Apply in-memory custom_lexicon overrides (highest priority)
+        for key, target in self.custom_lexicon.items():
+            pat = key.lower().strip()
+            if not pat:
+                continue
+            self.entries[pat] = LexiconEntry(
+                pattern=pat,
+                normalized=target,
+                category="general",
+                confidence=1.0,
+                ambiguous=False,
+                source="custom_lexicon",
+                is_multiword=" " in pat,
+                context_hint=[],
+                senses=[{"normalized": target, "category": "general", "confidence": 1.0}],
+            )
 
         # Build patterns and automaton
         self._compile_automaton()
@@ -342,7 +361,7 @@ class LexiconMatcher:
 
         return winner, f"context_aware_disambiguated_{entry.category}"
 
-    def replace(self, text: str, trace_records: list[dict[str, str]] | None = None) -> str:
+    def replace(self, text: str, trace_records: list[dict[str, Any]] | None = None) -> str:
         """Replace all matched lexicon patterns in text respecting word boundaries."""
         if not text or not self.patterns or self.automaton is None:
             return text
@@ -414,6 +433,9 @@ class LexiconMatcher:
                     "original_token": orig_token,
                     "transformed_token": replacement,
                     "rule_source": rule_source,
+                    "start": start,
+                    "end": end,
+                    "confidence": float(entry.confidence),
                 })
             cursor = end
 

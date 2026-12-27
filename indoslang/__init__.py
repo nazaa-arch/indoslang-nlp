@@ -3,6 +3,7 @@
 from indoslang._version import __version__
 from indoslang.affect import AffectiveFeatures
 from indoslang.codeswitch import CodeSwitchAnalyzer, CodeSwitchReport, CodeSwitchToken
+from indoslang.config import PRESETS, NormalizerConfig
 from indoslang.live_commerce import (
     LiveCommerceExtractor,
     SellingScriptAnalysis,
@@ -28,6 +29,8 @@ __all__ = [
     "LiveCommerceExtractor",
     "MorphologyNormalizer",
     "NormalizedDoc",
+    "NormalizerConfig",
+    "PRESETS",
     "SellingScriptAnalysis",
     "SellingSignal",
     "TraceStep",

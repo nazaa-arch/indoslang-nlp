@@ -1,15 +1,16 @@
-"""Command Line Interface (CLI) for IndoSlang-NLP."""
+"""Command Line Interface (CLI) for IndoSlang-NLP (zero-pandas core)."""
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
 
-import pandas as pd
 import platformdirs
 
+from indoslang.config import PRESETS
 from indoslang.live_commerce import LiveCommerceExtractor, TranscriptCleaner
 from indoslang.normalizer import IndoNormalizer
 
@@ -25,16 +26,19 @@ def create_parser() -> argparse.ArgumentParser:
     """Create the argument parser for the indoslang CLI."""
     parser = argparse.ArgumentParser(
         prog="indoslang",
-        description="IndoSlang-NLP: Deterministic, fast Indonesian slang and informal text normalizer."
+        description="IndoSlang-NLP: Deterministic, fast Indonesian slang and informal text normalizer.",
     )
     subparsers = parser.add_subparsers(dest="subcommand", help="Available commands")
 
+    preset_choices = sorted(PRESETS.keys())
+
     # Command: normalize
-    norm_parser = subparsers.add_parser("normalize", help="Normalize a text file or dataset")
-    norm_parser.add_argument("--input", "-i", required=True, help="Input CSV/TSV or plain text file path")
+    norm_parser = subparsers.add_parser("normalize", help="Normalize a text, CSV/TSV, or JSONL file")
+    norm_parser.add_argument("--input", "-i", required=True, help="Input CSV/TSV, JSONL, or plain text file path")
     norm_parser.add_argument("--output", "-o", required=True, help="Output destination file path")
-    norm_parser.add_argument("--column", "-c", default=None, help="Column name to normalize if CSV/TSV")
+    norm_parser.add_argument("--column", "-c", default=None, help="Column/field name to normalize if CSV/TSV/JSONL")
     norm_parser.add_argument("--workers", "-w", type=int, default=1, help="Number of worker processes")
+    norm_parser.add_argument("--preset", choices=preset_choices, default=None, help="Built-in domain preset")
     norm_parser.add_argument("--emoji", choices=["ignore", "remove", "demojize"], default="ignore", help="Emoji handling mode")
     norm_parser.add_argument("--ambiguity", choices=["conservative", "aggressive", "context_aware"], default="conservative", help="Ambiguity mode")
     norm_parser.add_argument("--no-pii", action="store_true", help="Disable PII masking")
@@ -49,6 +53,7 @@ def create_parser() -> argparse.ArgumentParser:
         help="Normalize text and output affective signals, negation scope, sarcasm score, and code-switching report",
     )
     analyze_parser.add_argument("--text", "-t", required=True, help="Raw Indonesian text to analyze")
+    analyze_parser.add_argument("--preset", choices=preset_choices, default=None, help="Built-in domain preset")
     analyze_parser.add_argument("--ambiguity", choices=["conservative", "aggressive", "context_aware"], default="context_aware", help="Ambiguity mode")
     analyze_parser.add_argument("--morphology", action="store_true", help="Enable informal Indonesian morphology normalization")
 
@@ -85,6 +90,15 @@ def create_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _detect_text_column(rows: list[dict[str, str]], fieldnames: list[str]) -> str | None:
+    """Pick the first column containing non-numeric text values."""
+    for name in fieldnames:
+        sample = [r.get(name, "").strip() for r in rows[:20] if r.get(name, "").strip()]
+        if sample and any(not val.replace(".", "", 1).replace("-", "", 1).isdigit() for val in sample):
+            return name
+    return fieldnames[0] if fieldnames else None
+
+
 def main(args: list[str] | None = None) -> int:
     """Entrypoint for the CLI."""
     parser = create_parser()
@@ -95,15 +109,21 @@ def main(args: list[str] | None = None) -> int:
         return 0
 
     if parsed_args.subcommand == "normalize":
-        normalizer = IndoNormalizer(
-            ambiguity_mode=parsed_args.ambiguity,
-            emoji=parsed_args.emoji,
-            mask_pii=not parsed_args.no_pii,
-            fix_elongation=not parsed_args.no_elongation,
-            fix_leetspeak=not parsed_args.no_leetspeak,
-            normalize_morphology=parsed_args.morphology,
-            deduplicate_words=parsed_args.deduplicate,
-        )
+        if parsed_args.preset:
+            normalizer = IndoNormalizer.from_preset(
+                parsed_args.preset,
+                mask_pii=not parsed_args.no_pii,
+            )
+        else:
+            normalizer = IndoNormalizer(
+                ambiguity_mode=parsed_args.ambiguity,
+                emoji=parsed_args.emoji,
+                mask_pii=not parsed_args.no_pii,
+                fix_elongation=not parsed_args.no_elongation,
+                fix_leetspeak=not parsed_args.no_leetspeak,
+                normalize_morphology=parsed_args.morphology,
+                deduplicate_words=parsed_args.deduplicate,
+            )
 
         in_path = Path(parsed_args.input)
         out_path = Path(parsed_args.output)
@@ -114,7 +134,6 @@ def main(args: list[str] | None = None) -> int:
 
         print(f"Processing '{in_path}' -> '{out_path}' with {parsed_args.workers} worker(s)...")
 
-        # Determine file type
         suffix = in_path.suffix.lower()
         if suffix in (".jsonl", ".ndjson"):
             col = parsed_args.column or "text"
@@ -131,25 +150,36 @@ def main(args: list[str] | None = None) -> int:
                     fout.write(json.dumps(record, ensure_ascii=False) + "\n")
         elif suffix in (".csv", ".tsv"):
             sep = "\t" if suffix == ".tsv" else ","
-            df = pd.read_csv(in_path, sep=sep)
+            with open(in_path, "r", encoding="utf-8", newline="") as fin:
+                reader = csv.DictReader(fin, delimiter=sep)
+                fieldnames = list(reader.fieldnames or [])
+                rows = list(reader)
+            if not fieldnames:
+                print(f"Error: Empty header in '{in_path}'.", file=sys.stderr)
+                return 1
             col = parsed_args.column
             if col is None:
-                # Find first object/string column
-                candidates = [c for c in df.columns if df[c].dtype == object]
-                if not candidates:
+                col = _detect_text_column(rows, fieldnames)
+                if not col:
                     print("Error: No text column found. Specify --column.", file=sys.stderr)
                     return 1
-                col = candidates[0]
                 print(f"Auto-selected text column: '{col}'")
-            elif col not in df.columns:
+            elif col not in fieldnames:
                 print(f"Error: Column '{col}' not found in '{in_path}'.", file=sys.stderr)
                 return 1
 
-            raw_texts = df[col].tolist()
-            df[f"{col}_normalized"] = normalizer.transform_batch(raw_texts, n_jobs=parsed_args.workers)
-            df.to_csv(out_path, sep=sep, index=False)
+            raw_texts = [row.get(col, "") for row in rows]
+            normalized_texts = normalizer.transform_batch(raw_texts, n_jobs=parsed_args.workers)
+            out_col = f"{col}_normalized"
+            out_fields = fieldnames if out_col in fieldnames else [*fieldnames, out_col]
+
+            with open(out_path, "w", encoding="utf-8", newline="") as fout:
+                writer = csv.DictWriter(fout, fieldnames=out_fields, delimiter=sep)
+                writer.writeheader()
+                for row, norm_val in zip(rows, normalized_texts):
+                    row[out_col] = norm_val
+                    writer.writerow(row)
         else:
-            # Plain text file
             with open(in_path, "r", encoding="utf-8") as f:
                 lines = [line.rstrip("\n") for line in f]
             normalized_lines = normalizer.transform_batch(lines, n_jobs=parsed_args.workers)
@@ -160,11 +190,17 @@ def main(args: list[str] | None = None) -> int:
         return 0
 
     elif parsed_args.subcommand == "analyze":
-        normalizer = IndoNormalizer(
-            ambiguity_mode=parsed_args.ambiguity,
-            extract_features=True,
-            normalize_morphology=parsed_args.morphology,
-        )
+        if parsed_args.preset:
+            normalizer = IndoNormalizer.from_preset(
+                parsed_args.preset,
+                extract_features=True,
+            )
+        else:
+            normalizer = IndoNormalizer(
+                ambiguity_mode=parsed_args.ambiguity,
+                extract_features=True,
+                normalize_morphology=parsed_args.morphology,
+            )
         doc = normalizer.process(parsed_args.text, trace=True)
         cs = normalizer.analyze_code_switching(parsed_args.text)
         analysis_payload = {
@@ -174,6 +210,8 @@ def main(args: list[str] | None = None) -> int:
             "code_switching": cs.to_dict(),
             "trace_steps": [s.to_dict() for s in doc.trace_steps],
             "meta": doc.meta,
+            "changed": doc.changed,
+            "stats": doc.stats,
         }
         print(json.dumps(analysis_payload, ensure_ascii=False, indent=2))
         return 0

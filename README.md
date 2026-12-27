@@ -9,7 +9,7 @@ Built for Indonesian NLP preprocessing pipelines, sentiment/toxicity classificat
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-v1.2.0-3B82F6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.0.0-3B82F6?style=flat-square)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Engine](https://img.shields.io/badge/matcher-Aho--Corasick%20O(N%2BZ)-009688?style=flat-square)](docs/user_guide.md)
 [![Tests](https://img.shields.io/badge/tests-58%20passed-22C55E?style=flat-square)](tests/)

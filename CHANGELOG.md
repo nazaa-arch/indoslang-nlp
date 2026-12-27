@@ -2,6 +2,22 @@
 
 Semua perubahan penting pada proyek **IndoSlang-NLP** dicatat di dokumen ini sesuai standar [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-28
+
+### Breaking Changes & Migration (v1.x → v2.0.0)
+- `pandas` dihapus dari dependensi inti (`dependencies` sekarang hanya `ahocorasick-rs`, `regex`, `platformdirs`). Untuk integrasi dataframe, pasang `pip install "indoslang-nlp[pandas]"` atau `"indoslang-nlp[polars]"`. CLI CSV/TSV sekarang memakai modul stdlib `csv`.
+- `TraceStep` menambahkan field opsional `start: int = -1`, `end: int = -1`, dan `confidence: float = 1.0` untuk pelacakan offset karakter.
+- Classifier PyPI dinaikkan ke `Development Status :: 5 - Production/Stable`.
+
+### Ditambahkan (*Added*)
+- `indoslang.config`: `NormalizerConfig` (immutable frozen dataclass dengan validasi, `config_hash`, `to_dict`, `from_dict`) dan 5 `PRESETS` domain bawaan (`social_media`, `live_commerce`, `sentiment`, `llm_clean`, `strict_baku`).
+- `IndoNormalizer.from_preset(name, **overrides)` dan `IndoNormalizer(config=cfg)`.
+- `NormalizedDoc.to_dict()`, `NormalizedDoc.to_json()`, `NormalizedDoc.changed`, dan `NormalizedDoc.stats`.
+- Injeksi kamus in-memory via `custom_lexicon: dict[str, str]` serta pipeline hooks via `IndoNormalizer.register_hook("pre_clean" | "pre_lexicon" | "post_lexicon" | "post_restore", fn)`.
+- Modul opsional `indoslang.polars_ext` (`normalize_polars_series`, `normalize_polars_df`).
+- Flag `--preset` pada CLI `indoslang normalize` dan `indoslang analyze`.
+- Pengujian baru `tests/test_v2_architecture.py`.
+
 ## [1.2.0] - 2026-12-28
 
 ### Ditambahkan (*Added*)
