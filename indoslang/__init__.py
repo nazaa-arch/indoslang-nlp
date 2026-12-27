@@ -1,5 +1,6 @@
 """IndoSlang-NLP: Fast, deterministic Indonesian slang and informal text normalizer."""
 
+from indoslang._version import __version__
 from indoslang.affect import AffectiveFeatures
 from indoslang.live_commerce import (
     LiveCommerceExtractor,
@@ -15,7 +16,6 @@ try:
 except ImportError:  # scikit-learn is an optional dependency
     IndoSlangTransformer = None  # type: ignore[assignment,misc]
 
-__version__ = "1.0.0"
 __all__ = [
     "AffectiveFeatures",
     "IndoNormalizer",

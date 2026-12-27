@@ -11,6 +11,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+from indoslang._version import __version__
 from indoslang.affect import AffectiveFeatureExtractor, AffectiveFeatures
 from indoslang.cleaner import TextCleaner
 from indoslang.elongation import DeElongator, load_whitelist_elongation
@@ -70,7 +71,7 @@ class IndoNormalizer:
     matching, PII masking, and affective feature extraction.
     """
 
-    LIB_VERSION = "0.2.0"
+    LIB_VERSION = __version__
 
     def __init__(
         self,
@@ -111,8 +112,13 @@ class IndoNormalizer:
         self.extra_lexicons = extra_lexicons or []
         self.dict_version = dict_version
 
-        # Config hash for experiment reproducibility
-        cfg_str = f"{ambiguity_mode}_{fix_elongation}_{fix_leetspeak}_{expand_reduplication}_{emoji}_{lowercase}_{dict_version}"
+        # Config hash for experiment reproducibility (includes all behavioral options)
+        extra_names = ",".join(sorted(Path(p).name for p in self.extra_lexicons))
+        cfg_str = (
+            f"{ambiguity_mode}|{fix_elongation}|{fix_leetspeak}|{expand_reduplication}|"
+            f"{clean_social_tags}|{mask_pii}|{emoji}|{preserve_acronyms}|{lowercase}|"
+            f"{translate_indoglish}|{extract_features}|{dict_version}|{extra_names}"
+        )
         self.config_hash = hashlib.sha256(cfg_str.encode("utf-8")).hexdigest()[:8]
 
         # 1. Vocab and Whitelists

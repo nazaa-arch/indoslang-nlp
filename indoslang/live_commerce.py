@@ -210,7 +210,10 @@ def _restore_brands(text: str, replacements: list[tuple[str, str]]) -> str:
     """Restore protected brand placeholders (case-insensitively) after normalization."""
     out = text
     for token, original in replacements:
-        out = re.sub(re.escape(token), lambda _m, val=original: val, out, flags=re.IGNORECASE)
+        def _repl(_m: re.Match[str], val: str = original) -> str:
+            return val
+
+        out = re.sub(re.escape(token), _repl, out, flags=re.IGNORECASE)
     return out
 
 

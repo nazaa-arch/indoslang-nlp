@@ -49,8 +49,8 @@ class AffectiveFeatureExtractor:
             emoticon_negative_count += text.count(item)
 
         # 3. Caps ratio: uppercase letters / total alphabetic characters
-        # Filter out system placeholders like <USER>, <PHONE>, etc., so they don't skew ratio
-        clean_text_for_caps = re.sub(r"<[A-Z0-9_]+>", "", text)
+        # Filter out system placeholders (<USER>, <PHONE>, etc.) and protection sentinels (\x02p_0\x03)
+        clean_text_for_caps = re.sub(r"<[A-Z0-9_]+>|\x02p_\d+\x03", "", text, flags=re.IGNORECASE)
         letters = [ch for ch in clean_text_for_caps if ch.isalpha()]
         if letters:
             upper_letters = [ch for ch in letters if ch.isupper()]

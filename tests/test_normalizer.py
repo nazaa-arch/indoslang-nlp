@@ -105,3 +105,22 @@ def test_non_destructive_on_vocab_baku(normalizer):
     sample_baku = ["saya", "makan", "nasi", "di", "rumah", "saat", "pagi", "hari", "bersama", "teman"]
     for word in sample_baku:
         assert normalizer.normalize(word) == word
+
+
+def test_lib_version_and_config_hash_sync():
+    """Ensure LIB_VERSION matches __version__ and config_hash reflects all flags."""
+    import indoslang
+
+    n_default = IndoNormalizer()
+    assert n_default.LIB_VERSION == indoslang.__version__
+    assert n_default.process("halo").meta["lib_version"] == indoslang.__version__
+
+    assert IndoNormalizer(mask_pii=True).config_hash != IndoNormalizer(mask_pii=False).config_hash
+    assert (
+        IndoNormalizer(translate_indoglish=True).config_hash
+        != IndoNormalizer(translate_indoglish=False).config_hash
+    )
+    assert (
+        IndoNormalizer(extract_features=True).config_hash
+        != IndoNormalizer(extract_features=False).config_hash
+    )

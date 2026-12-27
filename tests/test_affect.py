@@ -28,3 +28,9 @@ def test_negative_emoticons():
     text = "sedih banget 😭 kecewa 😡"
     feat = AffectiveFeatureExtractor.extract_pre_normalization(text)
     assert feat.emoticon_negative_count == 2
+
+
+def test_caps_ratio_ignores_protection_sentinels():
+    # Protection sentinel \x02p_0\x03 contains lowercase 'p' and must not lower caps_ratio
+    feat = AffectiveFeatureExtractor.extract_pre_normalization("PARAH \x02p_0\x03 BANGET")
+    assert feat.caps_ratio == 1.0

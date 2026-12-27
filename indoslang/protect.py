@@ -10,7 +10,7 @@ import os
 import re
 
 # Placeholder pattern for system-generated tags
-PLACEHOLDER_PATTERN = re.compile(r"<(?:USER|PHONE|EMAIL|ID_NUMBER|ACCOUNT|EMOJI_[A-Za-z0-9_]+)>")
+PLACEHOLDER_PATTERN = re.compile(r"<(?:USER|PHONE|EMAIL|ID_NUMBER|TAX_ID|ACCOUNT|EMOJI_[A-Za-z0-9_]+)>")
 
 # Numeric exclusions: product codes, units, currencies, years
 # Examples: 100rb, 50k, 2024, mp4, 4k, 3x, co2, h2h, v8, covid19

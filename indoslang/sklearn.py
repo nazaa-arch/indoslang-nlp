@@ -31,7 +31,7 @@ class IndoSlangTransformer(BaseEstimator, TransformerMixin):
         translate_indoglish: bool = False,
         extract_features: bool = False,
         extra_lexicons: list[str | Path] | None = None,
-        dict_version: str = "2026.11",
+        dict_version: str = "2026.12",
     ) -> None:
         self.ambiguity_mode = ambiguity_mode
         self.fix_elongation = fix_elongation

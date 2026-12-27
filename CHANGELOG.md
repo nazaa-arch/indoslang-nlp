@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada proyek **IndoSlang-NLP** dicatat di dokumen ini sesuai standar [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-28
+
+### Diperbaiki (*Fixed*)
+- Sinkronisasi `IndoNormalizer.LIB_VERSION` secara dinamis ke `indoslang._version.__version__` (sebelumnya hardcoded `"0.2.0"`).
+- Sinkronisasi default `dict_version` pada `IndoSlangTransformer` (`"2026.11"` → `"2026.12"`).
+- Perbaikan `IndoNormalizer.config_hash` agar mencakup seluruh opsi perilaku (`clean_social_tags`, `mask_pii`, `preserve_acronyms`, `translate_indoglish`, `extract_features`, dan `extra_lexicons`).
+- Perbaikan `AffectiveFeatureExtractor.extract_pre_normalization` agar mengabaikan sentinel proteksi (`\x02p_\d+\x03`) saat menghitung `caps_ratio`.
+- Perbaikan `PIIMasker`: mendukung format nomor HP bertanda kurung/titik (`(0812) 3456-7890`, `(+62) 812-3456-7890`, `0812.3456.7890`), menambahkan `is_valid_nik_structure()` (validasi kode provinsi/tanggal/serial Kemendagri), `strict_nik`, `mask_npwp` (`<TAX_ID>`), serta mencegah tabrakan NIK Jawa Timur (`35xx`) yang kebetulan lolos checksum Luhn.
+- Pembaruan badge versi pada `README.md` (`v0.2.0` → `v1.0.1`) dan penambahan pengecekan `mypy indoslang` di CI GitHub Actions.
+
 ## [1.0.0] - 2026-12-27 (`update`)
 
 ### Stable Release
