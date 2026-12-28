@@ -14,12 +14,12 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from indoslang.asr_corrector import (
-    ASRCorrectionResult,
-    ASRCorrectionTrace,
+    ASRCorrectionResult as ASRCorrectionResult,
+    ASRCorrectionTrace as ASRCorrectionTrace,
     IndonesianLiveASRCorrector,
-    compute_cer,
-    compute_wer,
-    indo_phonetic_key,
+    compute_cer as compute_cer,
+    compute_wer as compute_wer,
+    indo_phonetic_key as indo_phonetic_key,
 )
 from indoslang.normalizer import IndoNormalizer
 

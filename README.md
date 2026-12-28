@@ -11,7 +11,7 @@ Normalize slang, abbreviations, leetspeak, elongation, and informal morphology d
 [![Version](https://img.shields.io/badge/version-v3.0.0-3B82F6?style=flat-square)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Status](https://img.shields.io/badge/status-Production%2FStable-22C55E?style=flat-square)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-97%20passed-22C55E?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/tests-104%20passed-22C55E?style=flat-square)](tests/)
 [![Throughput](https://img.shields.io/badge/throughput-15%2C906%20sent%2Fs-F59E0B?style=flat-square)](benchmarks/benchmark_speed.py)
 [![License](https://img.shields.io/badge/license-MIT-3B82F6?style=flat-square)](LICENSE)
 
@@ -161,7 +161,7 @@ Measured directly on **Windows 11, Python 3.13.7 (CPython)**, commit `v3.0.0`:
 
 - `ruff check indoslang tests` — All checks passed
 - `mypy indoslang` — Success (24 source files)
-- `pytest` — **97 passed** (including Hypothesis idempotency, dictionary JSON schema &amp; anti-chaining, MCP stdio protocol, and FastAPI endpoints)
+- `pytest` — **104 passed** (including Hypothesis idempotency, dictionary JSON schema &amp; anti-chaining, MCP stdio protocol, and FastAPI endpoints)
 
 ---
 

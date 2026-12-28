@@ -19,20 +19,21 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
+from importlib.resources import files
 from typing import Any
 
 # Hallucination patterns commonly emitted by Whisper on silent/noisy tails
 _ASR_HALLUCINATION_PATTERN = re.compile(
-    r"(?:terima\s+kasih\s+(?:telah|sudah)\s+menonton|jangan\s+lupa\s+(?:like|subscribe|komen)|"
+    r"(?:terima\s+kasih\s+(?:telah|sudah)\s+menonton|jangan\s+lupa\s+(?:like|subscribe)(?:\s+(?:dan|and)\s+subscribe)?|"
     r"subtitles?\s+by|amara\.org|selamat\s+menonton|sampai\s+jumpa\s+di\s+video|"
-    r"thank\s+you\s+for\s+watching)",
+    r"thank\s+you\s+for\s+watching)(?=[\s.!?]*$)",
     re.IGNORECASE,
 )
 
 _ASR_KEEP_UPPER = frozenset(
     {"COD", "BPOM", "MUI", "WIB", "WITA", "WIT", "SKU", "LIVE", "OBS", "AI", "VIP", "QRIS"}
 )
-_ALL_CAPS_RUN_PATTERN = re.compile(r"\b(?:[A-Z]{4,}\s+){2,}[A-Z]{4,}\b")
+_ALL_CAPS_RUN_PATTERN = re.compile(r"\b(?:[A-Z]{4,}\s+){2,}[A-Z]{4,}(?:\s+[A-Z]{2,})*\b")
 
 # Stage 2: High-precision phonetic phrase corrections for real live-commerce ASR errors
 _ASR_PHONETIC_PHRASE_FIXES: tuple[tuple[re.Pattern[str], Any], ...] = (
@@ -54,7 +55,7 @@ _ASR_PHONETIC_PHRASE_FIXES: tuple[tuple[re.Pattern[str], Any], ...] = (
     (re.compile(r"\bkerajang\b", re.IGNORECASE), "keranjang"),
     (re.compile(r"\b(?:vaucer|vocer|faucer)\b", re.IGNORECASE), "voucher"),
     (re.compile(r"\b(?:onti|aunti)(?:\s*-\s*(?:onti|aunti))?\b", re.IGNORECASE), lambda m: "aunty-aunty" if "-" in m.group(0) else "aunty"),
-    (re.compile(r"\b[uUeE]-(?=[a-zA-Z]{3,})"), ""),
+    (re.compile(r"\b([ue])-(?=\1[a-z]{2,})", re.IGNORECASE), ""),
     (re.compile(r"\bbole-bole\b", re.IGNORECASE), "boleh-boleh"),
     (re.compile(r"\bturun\s+turun(?:\s+turunin|in)\b", re.IGNORECASE), "turun-turunin"),
     # Collapse duplicate hyphenated repetitions caused by phonetic rewrites (e.g. "gercepin-gercepin")
@@ -138,7 +139,7 @@ _COMMON_ID_WORDS: frozenset[str] = frozenset(
         "main", "malam", "mana", "masih", "masuk", "mau", "memang", "menit", "mereka", "minta", "murah",
         "naik", "nama", "nanti", "nya",
         "orang", "order", "ori",
-        "pada", "pagi", "pakai", "paket", "paling", "pasti", "pelan", "penuh", "per", "perlu",
+        "promosi", "pada", "pagi", "pakai", "paket", "paling", "pasti", "pelan", "penuh", "per", "perlu",
         "pilih", "produk", "produknya", "punya",
         "ribu", "ribuan", "rumah",
         "saat", "saja", "sama", "sampai", "sangat", "satu", "saya", "sebelum", "sebenarnya", "sedang",
@@ -153,6 +154,20 @@ _COMMON_ID_WORDS: frozenset[str] = frozenset(
         "nol", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh",
     }
 )
+
+def _load_standard_words() -> frozenset[str]:
+    """Baca daftar kata baku bawaan paket."""
+    vocabulary_file = files("indoslang") / "data" / "vocab" / "id_vocab_baku.txt"
+    vocabulary_text = vocabulary_file.read_text(encoding="utf-8")
+    standard_words = set()
+    for line in vocabulary_text.splitlines():
+        clean_word = line.strip().lower()
+        if clean_word:
+            standard_words.add(clean_word)
+    return frozenset(standard_words)
+
+
+_STANDARD_ID_WORDS = _load_standard_words()
 
 _TOKEN_SPLIT_RE = re.compile(r"^([^\w]*)(.*?)([^\w]*)$", re.UNICODE)
 
@@ -390,7 +405,9 @@ class IndonesianLiveASRCorrector:
     def _is_protected_span(self, cores_low: list[str], n: int) -> bool:
         if n == 1:
             w = cores_low[0]
-            return len(w) < 4 or w.isdigit() or w in _COMMON_ID_WORDS
+            if len(w) < 4 or w.isdigit():
+                return True
+            return w in _COMMON_ID_WORDS or w in _STANDARD_ID_WORDS
         # Protect multi-word spans ONLY when ALL tokens are common words and the
         # joined phrase isn't close to a multi-word brand/term (handled by threshold)
         if all(w in _COMMON_ID_WORDS or w.isdigit() for w in cores_low):

@@ -100,3 +100,22 @@ def test_studio1_real_samples_and_wer_reduction() -> None:
     assert "harga normal" in out_2.corrected_text.lower()
     assert "khusak" not in out_2.corrected_text.lower()
     assert "herga" not in out_2.corrected_text.lower()
+
+
+def test_normal_sentences_are_not_changed() -> None:
+    corrector = IndonesianLiveASRCorrector()
+    normal_sentences = [
+        "belanja di e-commerce pakai e-wallet",
+        "cek e-KTP dan e-money",
+        "bunga mawar di taman",
+        "jangan lupa komen ya bunda, stok terbatas",
+    ]
+    for sentence in normal_sentences:
+        result = corrector.correct(sentence)
+        assert result.corrected_text == sentence
+
+
+def test_short_words_at_end_of_caps_run_are_lowercased() -> None:
+    corrector = IndonesianLiveASRCorrector()
+    result = corrector.correct("PROMO MURAH MERIAH HARI INI")
+    assert result.corrected_text == "promo murah meriah hari ini"
