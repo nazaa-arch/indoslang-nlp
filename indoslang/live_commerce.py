@@ -173,6 +173,53 @@ _FILLER_PATTERN = re.compile(
 )
 _STUTTER_PATTERN = re.compile(r"\b([a-zA-Z]{2,})(?:\s+\1){2,}\b", re.IGNORECASE)
 
+# Whisper / ASR hallucination & live-commerce phonetic artifact patterns
+_ASR_HALLUCINATION_PATTERN = re.compile(
+    r"(?:terima\s+kasih\s+(?:telah|sudah)\s+menonton|jangan\s+lupa\s+(?:like|subscribe|komen)|"
+    r"subtitles?\s+by|amara\.org|selamat\s+menonton|sampai\s+jumpa\s+di\s+video|"
+    r"thank\s+you\s+for\s+watching)",
+    re.IGNORECASE,
+)
+
+_ASR_KEEP_UPPER = frozenset({"COD", "BPOM", "MUI", "WIB", "WITA", "WIT", "SKU", "LIVE", "OBS", "AI"})
+_ALL_CAPS_RUN_PATTERN = re.compile(r"\b(?:[A-Z]{4,}\s+){2,}[A-Z]{4,}\b")
+
+_ASR_PHONETIC_FIXES: tuple[tuple[re.Pattern[str], Any], ...] = (
+    (re.compile(r"\bkali\s+anteng(?:gal|\s+ini)?\b", re.IGNORECASE), "kalian tinggal"),
+    (re.compile(r"\btingle\b", re.IGNORECASE), "tinggal"),
+    (re.compile(r"\b(?:tercapin|gercapin)\b", re.IGNORECASE), "gercepin"),
+    (re.compile(r"\bgercap\b", re.IGNORECASE), "gercep"),
+    (re.compile(r"\b(?:paymentay\s+menin|pemenay\s+manin|pemen\s+menin|payment\s+menin)\b", re.IGNORECASE), "payment-payment-in"),
+    (re.compile(r"\b(?:tunggula\s+malama|tunggulah\s+malama|tunggu\s+lamalama)\b", re.IGNORECASE), "tunggu lama-lama"),
+    (re.compile(r"\b(?:flechial|flesel|flesh\s*sale|flashel|flash\s*sel)(nya)?\b", re.IGNORECASE), lambda m: "flash sale" + (m.group(1) or "")),
+    (re.compile(r"\b(?:cekot|cek\s+out|ceko|check\s+out)\b", re.IGNORECASE), "checkout"),
+    (re.compile(r"\betalasi\b", re.IGNORECASE), "etalase"),
+    (re.compile(r"\bkerajang\b", re.IGNORECASE), "keranjang"),
+    (re.compile(r"\b(?:vaucer|vocer|faucer)\b", re.IGNORECASE), "voucher"),
+    (re.compile(r"\b(?:onti|aunti)(?:\s*-\s*(?:onti|aunti))?\b", re.IGNORECASE), lambda m: "aunty-aunty" if "-" in m.group(0) else "aunty"),
+    (re.compile(r"\b[uUeE]-(?=[a-zA-Z]{3,})"), ""),
+    (re.compile(r"\bbole-bole\b", re.IGNORECASE), "boleh-boleh"),
+    (re.compile(r"\bturun\s+turun(?:\s+turunin|in)\b", re.IGNORECASE), "turun-turunin"),
+)
+
+
+def _normalize_caps_run(match: re.Match[str]) -> str:
+    words = match.group(0).split()
+    return " ".join(w if w in _ASR_KEEP_UPPER else w.lower() for w in words)
+
+
+def fix_asr_phonetic_artifacts(text: str) -> str:
+    """Fix common Indonesian Whisper/ASR phonetic garbles, hallucinations, and ALL-CAPS runs."""
+    if not text:
+        return ""
+    out = _ASR_HALLUCINATION_PATTERN.sub(" ", text)
+    out = _ALL_CAPS_RUN_PATTERN.sub(_normalize_caps_run, out)
+    for rx, rep in _ASR_PHONETIC_FIXES:
+        out = rx.sub(rep, out)
+    out = re.sub(r"\s+([,.;:!?])", r"\1", out)
+    out = re.sub(r" +", " ", out).strip()
+    return out
+
 
 def _dedupe_preserve_order(items: Iterable[str]) -> list[str]:
     seen: set[str] = set()
@@ -359,6 +406,8 @@ class TranscriptCleaner:
         remove_fillers: bool = True,
         collapse_stutters: bool = True,
         deduplicate_consecutive: bool = True,
+        fix_asr_artifacts: bool = True,
+        preserve_slang: bool = False,
         known_brands: Iterable[str] | None = None,
     ) -> None:
         self.normalizer = normalizer or IndoNormalizer(mask_pii=True)
@@ -367,6 +416,8 @@ class TranscriptCleaner:
         self.remove_fillers = remove_fillers
         self.collapse_stutters = collapse_stutters
         self.deduplicate_consecutive = deduplicate_consecutive
+        self.fix_asr_artifacts = fix_asr_artifacts
+        self.preserve_slang = preserve_slang
         self.known_brands: list[str] = sorted(
             {b.strip() for b in (known_brands or []) if b and b.strip()},
             key=len,
@@ -399,6 +450,9 @@ class TranscriptCleaner:
         if self.remove_speaker_labels:
             text = _SPEAKER_PREFIX_PATTERN.sub("", text)
 
+        if self.fix_asr_artifacts:
+            text = fix_asr_phonetic_artifacts(text)
+
         if self.remove_fillers:
             matches = _FILLER_PATTERN.findall(text)
             filler_count += len(matches)
@@ -407,8 +461,11 @@ class TranscriptCleaner:
         if self.collapse_stutters:
             text = _STUTTER_PATTERN.sub(r"\1", text)
 
-        protected_text, brand_repls = _protect_brands(text, self._brand_patterns)
-        cleaned = _restore_brands(self.normalizer.normalize(protected_text), brand_repls)
+        if self.preserve_slang:
+            cleaned = text
+        else:
+            protected_text, brand_repls = _protect_brands(text, self._brand_patterns)
+            cleaned = _restore_brands(self.normalizer.normalize(protected_text), brand_repls)
         cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
         cleaned = re.sub(r" +", " ", cleaned).strip()
         return cleaned, filler_count

@@ -191,3 +191,25 @@ def test_brand_names_protected_from_slang_homographs() -> None:
     assert "Cap Nusantara" in analysis.normalized_text
     assert "Cap Nusantara" in analysis.brand_mentions
     assert analysis.has_promo is True
+
+
+def test_asr_phonetic_live_commerce_cleanup() -> None:
+    raw = (
+        "Kali anteng ini turun turun turunin harga, Tingle di komen-komen aja. "
+        "tercapin kalian langsung paymentay menin aja sekarang juga. "
+        "GERCAP GERCAPIN KALIAN PEMENAY MANIN SEKARANG JUGA JANGAN TUNGGULA MALAMA. "
+        "promo flechialnya berakhir, U-bole-bole banget bunda onti-onti. Terima kasih telah menonton."
+    )
+    cleaner = TranscriptCleaner(preserve_slang=True, known_brands=["Cap Nusantara"])
+    cleaned, _ = cleaner.clean_segment(raw)
+    assert "kalian tinggal" in cleaned.lower()
+    assert "tinggal di komen-komen" in cleaned.lower()
+    assert "gercepin" in cleaned.lower()
+    assert "payment-payment-in" in cleaned.lower()
+    assert "tunggu lama-lama" in cleaned.lower()
+    assert "flash salenya" in cleaned.lower()
+    assert "boleh-boleh" in cleaned.lower()
+    assert "aunty-aunty" in cleaned.lower()
+    assert "menonton" not in cleaned.lower()
+    assert "GERCAP" not in cleaned
+    assert "TUNGGULA" not in cleaned
