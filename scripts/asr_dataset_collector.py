@@ -233,7 +233,8 @@ def post_sample(server_url: str, token: str, payload: dict) -> dict:
         method="POST",
         headers={
             "Content-Type": "application/json",
-            "X-CCTV-Token": token,
+            "X-CCTV-Key": token,
+            "Authorization": f"Bearer {token}",
             "User-Agent": "SBA-ASR-Collector/1.0",
         },
     )
