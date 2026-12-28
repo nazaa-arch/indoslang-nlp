@@ -13,6 +13,14 @@ from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+from indoslang.asr_corrector import (
+    ASRCorrectionResult,
+    ASRCorrectionTrace,
+    IndonesianLiveASRCorrector,
+    compute_cer,
+    compute_wer,
+    indo_phonetic_key,
+)
 from indoslang.normalizer import IndoNormalizer
 
 
@@ -208,17 +216,13 @@ def _normalize_caps_run(match: re.Match[str]) -> str:
     return " ".join(w if w in _ASR_KEEP_UPPER else w.lower() for w in words)
 
 
-def fix_asr_phonetic_artifacts(text: str) -> str:
+def fix_asr_phonetic_artifacts(
+    text: str, known_brands: Iterable[str] | None = None
+) -> str:
     """Fix common Indonesian Whisper/ASR phonetic garbles, hallucinations, and ALL-CAPS runs."""
     if not text:
         return ""
-    out = _ASR_HALLUCINATION_PATTERN.sub(" ", text)
-    out = _ALL_CAPS_RUN_PATTERN.sub(_normalize_caps_run, out)
-    for rx, rep in _ASR_PHONETIC_FIXES:
-        out = rx.sub(rep, out)
-    out = re.sub(r"\s+([,.;:!?])", r"\1", out)
-    out = re.sub(r" +", " ", out).strip()
-    return out
+    return IndonesianLiveASRCorrector(known_brands=known_brands).correct(text).corrected_text
 
 
 def _dedupe_preserve_order(items: Iterable[str]) -> list[str]:
@@ -451,7 +455,7 @@ class TranscriptCleaner:
             text = _SPEAKER_PREFIX_PATTERN.sub("", text)
 
         if self.fix_asr_artifacts:
-            text = fix_asr_phonetic_artifacts(text)
+            text = fix_asr_phonetic_artifacts(text, known_brands=self.known_brands)
 
         if self.remove_fillers:
             matches = _FILLER_PATTERN.findall(text)

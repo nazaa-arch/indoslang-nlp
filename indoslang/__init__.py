@@ -2,6 +2,14 @@
 
 from indoslang._version import __version__
 from indoslang.affect import AffectiveFeatures
+from indoslang.asr_corrector import (
+    ASRCorrectionResult,
+    ASRCorrectionTrace,
+    IndonesianLiveASRCorrector,
+    compute_cer,
+    compute_wer,
+    indo_phonetic_key,
+)
 from indoslang.codeswitch import CodeSwitchAnalyzer, CodeSwitchReport, CodeSwitchToken
 from indoslang.config import PRESETS, NormalizerConfig
 from indoslang.disambiguator import (
@@ -26,6 +34,8 @@ except ImportError:  # scikit-learn is an optional dependency
     IndoSlangTransformer = None  # type: ignore[assignment,misc]
 
 __all__ = [
+    "ASRCorrectionResult",
+    "ASRCorrectionTrace",
     "AffectiveFeatures",
     "BatchReport",
     "CodeSwitchAnalyzer",
@@ -35,6 +45,7 @@ __all__ = [
     "IndoNormalizer",
     "IndoPipeline",
     "IndoSlangTransformer",
+    "IndonesianLiveASRCorrector",
     "LiveCommerceExtractor",
     "MorphologyNormalizer",
     "NormalizedDoc",
@@ -48,4 +59,7 @@ __all__ = [
     "TranscriptCleaner",
     "TranscriptCleaningStats",
     "__version__",
+    "compute_cer",
+    "compute_wer",
+    "indo_phonetic_key",
 ]
